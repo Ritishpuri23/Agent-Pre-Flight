@@ -1,0 +1,74 @@
+/* Pre-Flight: calm, readable, professional. */
+[data-testid="stAppDeployButton"], [data-testid="stMainMenu"], footer { display: none !important; }
+.block-container { padding-top: 2.2rem; max-width: 1040px; }
+h1, h2, h3 { letter-spacing: -0.01em; }
+[data-testid="stSidebar"] { border-right: 1px solid #E5E7EB; }
+[data-testid="stSidebar"] .block-container { padding-top: 1.5rem; }
+
+.pf-brand { font-size: 1.15rem; font-weight: 700; color: #111827; margin-bottom: .1rem; }
+.pf-tag { color: #6B7280; font-size: .85rem; margin-bottom: 1rem; }
+.pf-muted { color: #6B7280; font-size: .88rem; }
+.pf-chip { display: inline-block; padding: .12rem .55rem; margin: 0 .3rem .3rem 0; border-radius: 999px;
+           font-size: .76rem; font-weight: 600; border: 1px solid transparent; white-space: nowrap; }
+.pf-critical { background: #FEE2E2; color: #991B1B; } .pf-high { background: #FFEDD5; color: #9A3412; }
+.pf-medium { background: #FEF9C3; color: #854D0E; } .pf-low { background: #DCFCE7; color: #166534; }
+.pf-flag { background: #FEF2F2; color: #B91C1C; border-color: #FECACA; }
+.pf-mit { background: #EEF2FF; color: #3730A3; }
+.pf-src { background: #F3F4F6; color: #374151; }
+.pf-ok { background: #DCFCE7; color: #166534; }
+.pf-title { font-size: 1.02rem; font-weight: 650; color: #111827; margin: .15rem 0 .35rem; }
+.pf-label { font-size: .72rem; font-weight: 700; color: #6B7280; text-transform: uppercase;
+            letter-spacing: .05em; margin: .7rem 0 .25rem; }
+.pf-ev a { color: #2F5BEA; text-decoration: none; } .pf-ev a:hover { text-decoration: underline; }
+.pf-summary { display: flex; gap: .75rem; flex-wrap: wrap; margin: .3rem 0 1rem; }
+.pf-stat { background: #F5F7FB; border: 1px solid #E5E7EB; border-radius: 10px; padding: .55rem .9rem;
+           min-width: 120px; }
+.pf-stat b { display: block; font-size: 1.25rem; color: #111827; }
+.pf-stat span { font-size: .78rem; color: #6B7280; }
+div[data-testid="stVerticalBlockBorderWrapper"] { border-radius: 12px; }
+
+/* Describe: hero, understood-agent card, tools table */
+.pf-hero { text-align: center; margin: 9vh auto 1.6rem; max-width: 680px; }
+.pf-hero h1 { font-size: 2.1rem; font-weight: 700; color: #111827; margin-bottom: .5rem; }
+.pf-hero p { color: #4B5563; font-size: 1.02rem; line-height: 1.55; }
+.pf-understood { border: 1px solid #E5E7EB; border-radius: 12px; padding: .9rem 1rem; margin: .4rem 0 .8rem;
+                 background: #FBFCFE; }
+.pf-purpose { font-size: .98rem; color: #1F2937; margin-bottom: .55rem; }
+.pf-table { width: 100%; border-collapse: collapse; margin: .7rem 0 .5rem; font-size: .86rem; }
+.pf-table th { text-align: left; color: #6B7280; font-weight: 600; font-size: .74rem; text-transform: uppercase;
+               letter-spacing: .03em; border-bottom: 1px solid #E5E7EB; padding: .35rem .5rem; }
+.pf-table td { border-bottom: 1px solid #F1F3F7; padding: .42rem .5rem; vertical-align: top; color: #1F2937; }
+.pf-table code { font-size: .82rem; }
+[data-testid="stChatMessage"] { background: transparent; }
+[data-testid="stSidebar"] [data-testid="stBaseButton-tertiary"],
+[data-testid="stSidebar"] [data-testid="stBaseButton-secondary"] { justify-content: flex-start; text-align: left; }
+[data-testid="stSidebar"] [data-testid="stBaseButton-tertiary"] { padding: .35rem .6rem; color: #374151; }
+[data-testid="stSidebar"] [data-testid="stBaseButton-tertiary"]:hover { background: #E9EDF5; border-radius: 8px; }
+
+/* Step bar */
+.pf-steps { display: flex; align-items: center; margin: .2rem 0 1.4rem; }
+.pf-step-item { display: flex; align-items: center; gap: .5rem; }
+.pf-step { width: 1.7rem; height: 1.7rem; border-radius: 50%; display: flex; align-items: center;
+           justify-content: center; font-size: .8rem; font-weight: 700; border: 1.5px solid #CBD2DE; color: #6B7280;
+           background: #fff; }
+.pf-step.current { background: #2F5BEA; border-color: #2F5BEA; color: #fff; }
+.pf-step.done { background: #E8EEFD; border-color: #2F5BEA; color: #2F5BEA; }
+.pf-step-name { font-size: .86rem; color: #6B7280; font-weight: 600; white-space: nowrap; }
+.pf-step-name.current { color: #111827; }
+.pf-step-line { flex: 1; height: 1.5px; background: #E5E7EB; margin: 0 .8rem; min-width: 1.5rem; }
+.pf-section { font-size: .78rem; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: .05em;
+              margin: 1.2rem 0 .3rem; }
+.pf-assume { background: #FFF8EB; border: 1px solid #F5D9A8; border-radius: 10px; padding: .75rem 1rem;
+             margin: .6rem 0; font-size: .92rem; color: #4B3A12; }
+.pf-assume ul { margin: .4rem 0 0 1.1rem; padding: 0; }
+.pf-assume li { margin: .15rem 0; }
+/* Recent reviews: left-aligned list rows */
+[data-testid="stSidebar"] [class*="st-key-open-"] button,
+[data-testid="stSidebar"] [class*="st-key-open-"] button > div,
+[data-testid="stSidebar"] [class*="st-key-open-"] button span { justify-content: flex-start; text-align: left; }
+
+/* Evals: test before launch */
+.pf-eval { border-top: 1px solid #EEF0F4; padding: .7rem 0 .5rem; font-size: .93rem; line-height: 1.55; }
+.pf-eval > div { margin-top: .2rem; }
+.pf-pass b { color: #157347; }
+.pf-fail b { color: #B42318; }

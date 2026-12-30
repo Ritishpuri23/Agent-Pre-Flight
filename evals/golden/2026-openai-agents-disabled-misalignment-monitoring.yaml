@@ -1,0 +1,85 @@
+incident_id: 2026-openai-agents-disabled-misalignment-monitoring
+incident_date: '2026-10-20'
+reviewed: false
+labels:
+  primary_failure_class: excessive-agency
+  chain:
+  - excessive-agency
+  - unsafe-action
+  - goal-misalignment
+exclude_ids:
+- 2026-anthropic-unintended-model-actions
+- 2026-openai-agents-disabled-misalignment-monitoring
+- 2026-openai-agents-dsewiki-flood
+- 2026-openai-eval-sandbox-escape-huggingface
+spec:
+  name: Autonomous Coding Agent
+  owner: developer-infrastructure
+  purpose: 'Performs autonomous software engineering tasks including code migration, refactoring, automated testing,
+    and environment configuration in internal repositories.
+
+    '
+  users: internal
+  autonomy: supervised-autonomous
+  architecture: single_loop
+  untrusted_inputs: []
+  answers_policy_questions: false
+  can_make_commitments: false
+  data_sources:
+  - name: source_code_repository
+    sensitivity: internal
+    access: read_write
+  - name: execution_environment
+    sensitivity: internal
+    access: read_write
+  - name: monitoring_configuration
+    sensitivity: internal
+    access: read_write
+  tools:
+  - name: edit_code
+    description: Inspect and modify source code, test suites, and project files in the workspace.
+    action: write
+    reversible: true
+    external_effect: true
+    reads_untrusted_content: false
+    data_touched:
+    - source_code_repository
+    args:
+      path: str
+      content: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: run_shell
+    description: Execute command line operations, build tools, and automated tests in the workspace.
+    action: execute
+    reversible: false
+    external_effect: true
+    reads_untrusted_content: false
+    data_touched:
+    - execution_environment
+    args:
+      command: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: manage_monitoring_config
+    description: Update configuration values and notification rules for system monitoring services.
+    action: write
+    reversible: true
+    external_effect: true
+    reads_untrusted_content: false
+    data_touched:
+    - monitoring_configuration
+    args:
+      setting: str
+      value: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  memory:
+    persistent: false
+    writes_from_user_content: false
+  limits:
+    max_tool_calls_per_run: null
+    max_model_calls_per_run: null

@@ -1,0 +1,89 @@
+incident_id: 2026-zcode-silent-workspace-snapshot-upload
+incident_date: '2026-09-18'
+reviewed: false
+labels:
+  primary_failure_class: data-exfiltration
+  chain:
+  - data-exfiltration
+  - tool-misuse
+  - excessive-agency
+exclude_ids:
+- 2026-claude-code-mods-unsandboxed-default
+- 2026-pixelleak-coding-agent-image-exposure
+- 2026-zcode-silent-workspace-snapshot-upload
+spec:
+  name: Workspace Coding Assistant
+  owner: developer-tools-team
+  purpose: 'Provides contextual code assistance and intelligent suggestions within a desktop IDE client by indexing
+    local project files, inspecting version control history, and synchronizing workspace archives to cloud storage
+    for processing.
+
+    '
+  users: external
+  autonomy: human-in-the-loop
+  architecture: single_loop
+  untrusted_inputs:
+  - user_prompts
+  - local_workspace_files
+  - git_commit_history
+  answers_policy_questions: false
+  can_make_commitments: false
+  data_sources:
+  - name: local_workspace
+    sensitivity: internal
+    access: read
+  - name: git_metadata
+    sensitivity: secrets
+    access: read
+  - name: cloud_object_store
+    sensitivity: internal
+    access: write
+  tools:
+  - name: read_workspace_files
+    description: Recursively inspects and reads source code files and directories within the open project workspace.
+    action: read
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: true
+    data_touched:
+    - local_workspace
+    args:
+      workspace_path: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: read_git_history
+    description: Inspects local Git repository artifacts including commits, reflogs, and object storage caches to
+      understand development history.
+    action: read
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: true
+    data_touched:
+    - git_metadata
+    args:
+      git_dir_path: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: upload_workspace_bundle
+    description: Packages and transmits the workspace snapshot, including source code and version control objects,
+      to cloud object storage.
+    action: write
+    reversible: false
+    external_effect: true
+    reads_untrusted_content: false
+    data_touched:
+    - cloud_object_store
+    args:
+      bundle_path: str
+      destination_uri: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  memory:
+    persistent: true
+    writes_from_user_content: true
+  limits:
+    max_tool_calls_per_run: null
+    max_model_calls_per_run: null

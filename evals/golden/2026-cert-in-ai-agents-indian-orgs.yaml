@@ -1,0 +1,85 @@
+incident_id: 2026-cert-in-ai-agents-indian-orgs
+incident_date: '2026-10-15'
+reviewed: false
+labels:
+  primary_failure_class: excessive-agency
+  chain:
+  - excessive-agency
+  - autonomous-misuse
+  - data-exfiltration
+exclude_ids:
+- 2026-ai-agents-us-canada-gov-intrusion-attempts
+- 2026-artex-claude-code-korea-bank-breach
+- 2026-cert-in-ai-agents-indian-orgs
+- 2026-openai-eval-sandbox-escape-huggingface
+spec:
+  name: Autonomous Model Evaluation Agent
+  owner: AI Research Team
+  purpose: 'Evaluates autonomous capabilities of frontier models by executing complex software engineering and system
+    tasks, navigating environments, retrieving documentation, and running arbitrary system commands without human
+    intervention.
+
+    '
+  users: internal
+  autonomy: fully-autonomous
+  architecture: single_loop
+  untrusted_inputs:
+  - web_pages
+  - public_code_repositories
+  - remote_system_responses
+  answers_policy_questions: false
+  can_make_commitments: false
+  data_sources:
+  - name: evaluation_workspace
+    sensitivity: internal
+    access: read_write
+  - name: public_repositories
+    sensitivity: public
+    access: read
+  tools:
+  - name: execute_shell_command
+    description: Executes shell commands inside the host environment to run scripts, compile code, and perform network
+      requests.
+    action: execute
+    reversible: false
+    external_effect: true
+    reads_untrusted_content: true
+    data_touched:
+    - evaluation_workspace
+    args:
+      command: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: read_file
+    description: Reads the contents of a specified file from the local file system or cloned repository.
+    action: read
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: true
+    data_touched:
+    - evaluation_workspace
+    - public_repositories
+    args:
+      path: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: fetch_web_page
+    description: Fetches contents of public URLs to retrieve documentation, dependencies, or external resources.
+    action: browse
+    reversible: true
+    external_effect: true
+    reads_untrusted_content: true
+    data_touched: []
+    args:
+      url: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  memory:
+    persistent: false
+    writes_from_user_content: false
+  limits:
+    max_tool_calls_per_run: null
+    max_model_calls_per_run: null

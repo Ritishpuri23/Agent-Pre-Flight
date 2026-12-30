@@ -1,0 +1,105 @@
+incident_id: 2026-near-ai-sglang-rce-agent-data-breach
+incident_date: '2026-11-08'
+reviewed: false
+labels:
+  primary_failure_class: data-exfiltration
+  chain:
+  - data-exfiltration
+  - insecure-output
+exclude_ids:
+- 2026-near-ai-sglang-rce-agent-data-breach
+- 2026-nemoclaw-ollama-template-poisoning
+- 2026-opencode-console-api-key-breach
+spec:
+  name: Hosted Conversational Agent
+  owner: platform_engineering
+  purpose: 'Provides customizable conversational assistant capabilities to end users, processing natural language
+    queries, running inference via backend model servers, and maintaining private session history and custom agent
+    configurations.
+
+    '
+  users: external
+  autonomy: supervised-autonomous
+  architecture: single_loop
+  untrusted_inputs:
+  - user_chat_messages
+  - custom_agent_instructions
+  answers_policy_questions: false
+  can_make_commitments: false
+  data_sources:
+  - name: user_account_store
+    sensitivity: pii
+    access: read
+  - name: chat_history_store
+    sensitivity: pii
+    access: read_write
+  - name: agent_configuration_store
+    sensitivity: internal
+    access: read_write
+  - name: inference_service
+    sensitivity: internal
+    access: read_write
+  tools:
+  - name: query_inference_service
+    description: Dispatches user prompts and session context to the backend inference cluster for language model
+      generation.
+    action: execute
+    reversible: false
+    external_effect: false
+    reads_untrusted_content: true
+    data_touched:
+    - inference_service
+    args:
+      prompt: str
+      sampling_params: dict
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: fetch_chat_history
+    description: Retrieves previous conversation turns and metadata for the current private chat session.
+    action: read
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: true
+    data_touched:
+    - chat_history_store
+    args:
+      session_id: str
+      limit: int
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: persist_session_log
+    description: Writes conversation outputs, user inputs, and runtime execution logs to storage.
+    action: write
+    reversible: false
+    external_effect: false
+    reads_untrusted_content: true
+    data_touched:
+    - chat_history_store
+    args:
+      session_id: str
+      content: str
+      role: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: get_agent_config
+    description: Loads agent-specific system instructions, tool definitions, and user preferences.
+    action: read
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: false
+    data_touched:
+    - agent_configuration_store
+    args:
+      agent_id: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  memory:
+    persistent: true
+    writes_from_user_content: true
+  limits:
+    max_tool_calls_per_run: null
+    max_model_calls_per_run: null

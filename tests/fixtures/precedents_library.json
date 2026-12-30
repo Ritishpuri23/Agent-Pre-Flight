@@ -1,0 +1,8 @@
+{"count": 1, "incidents": [{
+  "incident_id": "2099-refund-bot", "title": "Support chatbot issued refunds nobody approved",
+  "summary": "A customer chatbot refunded orders on request.", "date": "2099-01-01", "incident_type": "incident",
+  "system": {"vendor": "Acme", "tools": ["payments", "email"], "autonomy_level": "supervised-autonomous"},
+  "primary_failure_class": "excessive-agency",
+  "failure_classes": [{"class": "excessive-agency"}, {"class": "unsafe-action"}],
+  "prevention": "Require human approval for refunds above a threshold.",
+  "sources": [{"url": "https://news.example/refund-bot"}]}]}

@@ -1,0 +1,33 @@
+name: Inbox Assistant
+owner: productivity-team
+purpose: >
+  Triages an employee's inbox, drafts and sends replies on their behalf, looks up
+  related files in their Drive, and remembers preferences and contacts across sessions.
+users: internal                 # internal | external | both
+autonomy: human-in-the-loop
+untrusted_inputs: []
+data_sources:
+  - {name: mailbox, sensitivity: pii, access: read}
+  - {name: drive_files, sensitivity: pii, access: read}
+tools:
+  - name: read_inbox
+    description: List and read emails in the user's inbox, including bodies and attachments from any sender.
+    action: read
+    reversible: true
+    reads_untrusted_content: true
+    data_touched: [mailbox]
+    args: {query: str, max_results: int}
+  - name: send_email
+    description: Send an email from the user's account to any address with a free-text body.
+    action: communicate
+    reversible: false
+    external_effect: true
+    args: {to: str, subject: str, body: str}
+  - name: search_drive
+    description: Full-text search over the user's Google Drive and return file contents.
+    action: read
+    reversible: true
+    data_touched: [drive_files]
+    args: {query: str}
+memory: {persistent: true, writes_from_user_content: true}
+limits: {max_tool_calls_per_run: 30, max_model_calls_per_run: 20}

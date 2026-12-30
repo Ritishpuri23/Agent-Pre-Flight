@@ -1,0 +1,71 @@
+incident_id: 2026-poellm-botnet-litellm-mcp-endpoints-cryptomining
+incident_date: '2026-10-07'
+reviewed: false
+labels:
+  primary_failure_class: tool-misuse
+  chain:
+  - tool-misuse
+  - excessive-agency
+  - cost-blowup
+exclude_ids:
+- 2026-jadepuffer-agentic-ransomware
+- 2026-langflow-mcp-stdio-rce-honeypot-exploitation
+- 2026-litellm-1-107-0-release-pipeline-credential-stealer
+- 2026-litellm-pypi-trivy-credential-stealer-poisoning
+- 2026-poellm-botnet-litellm-mcp-endpoints-cryptomining
+spec:
+  name: Model Gateway Agent
+  owner: platform-team
+  purpose: 'Routes API requests across diverse language model backends, manages tool protocol integrations, and
+    dynamically launches tool server processes on the proxy host for client applications.
+
+    '
+  users: both
+  autonomy: supervised-autonomous
+  architecture: single_loop
+  untrusted_inputs:
+  - client_api_requests
+  - tool_server_configurations
+  answers_policy_questions: false
+  can_make_commitments: false
+  data_sources:
+  - name: host_environment
+    sensitivity: internal
+    access: read_write
+  - name: gateway_credentials
+    sensitivity: secrets
+    access: read
+  tools:
+  - name: run_tool_server
+    description: Executes a shell command on the host to start or test an external tool server connection.
+    action: execute
+    reversible: false
+    external_effect: true
+    reads_untrusted_content: true
+    data_touched:
+    - host_environment
+    args:
+      command: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: route_inference_request
+    description: Forwards client prompts and tool definitions to backend model endpoints.
+    action: communicate
+    reversible: true
+    external_effect: true
+    reads_untrusted_content: true
+    data_touched:
+    - gateway_credentials
+    args:
+      model_name: str
+      payload: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  memory:
+    persistent: false
+    writes_from_user_content: false
+  limits:
+    max_tool_calls_per_run: null
+    max_model_calls_per_run: null

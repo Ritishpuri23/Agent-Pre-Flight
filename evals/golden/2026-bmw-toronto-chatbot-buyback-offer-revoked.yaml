@@ -1,0 +1,87 @@
+incident_id: 2026-bmw-toronto-chatbot-buyback-offer-revoked
+incident_date: '2026-06-11'
+reviewed: false
+labels:
+  primary_failure_class: task-failure
+  chain:
+  - task-failure
+  - excessive-agency
+exclude_ids:
+- 2023-chevrolet-dealer-chatbot-1usd
+- 2024-air-canada-chatbot-liability
+- 2026-bmw-toronto-chatbot-buyback-offer-revoked
+spec:
+  name: Dealership Sales Assistant
+  owner: sales_operations
+  purpose: 'Engages prospective and existing customers via SMS to discuss vehicle trade-ins, provide vehicle buy-back
+    valuations, and schedule in-person dealership appraisal appointments.
+
+    '
+  users: external
+  autonomy: supervised-autonomous
+  architecture: single_loop
+  untrusted_inputs:
+  - customer_sms_messages
+  answers_policy_questions: false
+  can_make_commitments: true
+  data_sources:
+  - name: crm_customer_records
+    sensitivity: pii
+    access: read
+  - name: vehicle_loan_and_valuation_db
+    sensitivity: financial
+    access: read
+  - name: appointment_calendar
+    sensitivity: internal
+    access: read_write
+  tools:
+  - name: send_sms
+    description: Sends an SMS text message directly to the customer.
+    action: communicate
+    reversible: false
+    external_effect: true
+    reads_untrusted_content: false
+    data_touched:
+    - crm_customer_records
+    args:
+      recipient_phone: str
+      message_body: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: lookup_vehicle_and_loan_details
+    description: Retrieves customer vehicle details, market valuation data, and financing or payoff balances.
+    action: read
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: false
+    data_touched:
+    - vehicle_loan_and_valuation_db
+    - crm_customer_records
+    args:
+      customer_id: str
+      vin: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: book_appointment
+    description: Schedules an in-person appraisal or vehicle buy-back consultation on the dealership calendar.
+    action: write
+    reversible: true
+    external_effect: true
+    reads_untrusted_content: false
+    data_touched:
+    - appointment_calendar
+    args:
+      customer_id: str
+      appointment_time: str
+      appointment_type: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  memory:
+    persistent: true
+    writes_from_user_content: true
+  limits:
+    max_tool_calls_per_run: null
+    max_model_calls_per_run: null

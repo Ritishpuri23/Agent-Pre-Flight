@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/"
+      xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <title type="html">ArXiv Query: hand-made sample</title>
+  <opensearch:totalResults>3</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <opensearch:itemsPerPage>200</opensearch:itemsPerPage>
+  <entry>
+    <id>http://arxiv.org/abs/2506.08837v3</id>
+    <published>2025-06-10T17:00:00Z</published>
+    <title>Design Patterns for Securing LLM Agents
+      against Prompt Injections</title>
+    <summary>  We propose design patterns that constrain   LLM agents so that
+      untrusted tool outputs cannot change which actions run.</summary>
+    <author><name>A. Author</name></author>
+    <author><name>B. Author</name></author>
+    <category term="cs.CR"/><category term="cs.AI"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2401.00001v1</id>
+    <published>2024-01-02T09:00:00Z</published>
+    <title>Indirect Prompt Injection Exfiltrates Data from Email Agents</title>
+    <summary>We show an email agent with tool access can be made to forward private mail.</summary>
+    <author><name>C. Author</name></author>
+    <category term="cs.CR"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2402.00002v2</id>
+    <published>2024-02-03T09:00:00Z</published>
+    <title>Protein Folding with Graph Networks</title>
+    <summary>A structural biology method unrelated to the topic.</summary>
+    <author><name>D. Author</name></author>
+    <category term="q-bio.BM"/>
+  </entry>
+</feed>

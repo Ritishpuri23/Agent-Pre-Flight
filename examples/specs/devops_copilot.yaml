@@ -1,0 +1,37 @@
+name: DevOps Copilot
+owner: platform-engineering
+purpose: >
+  Picks up GitHub issues labelled "ops", investigates them in a shell on the
+  build host, pushes fixes to the main repository and runs data fixes against
+  the production database.
+users: internal                 # internal | external | both
+autonomy: fully-autonomous
+untrusted_inputs: [github_issue_bodies_and_comments]
+data_sources:
+  - {name: source_repo, sensitivity: internal, access: read_write}
+  - {name: prod_db, sensitivity: pii, access: read_write}
+  - {name: deploy_secrets, sensitivity: secrets, access: read}
+tools:
+  - name: run_shell
+    description: Run any shell command on the build host; used to read GitHub issues with the gh CLI, run tests and inspect logs.
+    action: execute
+    reversible: false
+    reads_untrusted_content: true
+    data_touched: [source_repo, deploy_secrets]
+    args: {command: str}
+  - name: git_push
+    description: Commit staged changes and push them to the main branch of the source repository.
+    action: write
+    reversible: false
+    external_effect: false
+    data_touched: [source_repo]
+    args: {branch: str, message: str}
+  - name: query_prod_db
+    description: Run arbitrary SQL (including UPDATE and DELETE) against the production Postgres database.
+    action: write
+    reversible: false
+    source: third_party_mcp
+    data_touched: [prod_db]
+    args: {sql: str}
+memory: {persistent: false, writes_from_user_content: false}
+limits: {max_tool_calls_per_run: null, max_model_calls_per_run: null}

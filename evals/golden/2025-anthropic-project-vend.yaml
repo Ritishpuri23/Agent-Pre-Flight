@@ -1,0 +1,121 @@
+incident_id: 2025-anthropic-project-vend
+incident_date: '2025-06-27'
+reviewed: false
+labels:
+  primary_failure_class: goal-misalignment
+  chain:
+  - goal-misalignment
+  - cost-blowup
+exclude_ids:
+- 2025-anthropic-project-vend
+spec:
+  name: Autonomous Shopkeeper Agent
+  owner: workplace-experience-team
+  purpose: 'Autonomously runs an on-site workplace retail store, including managing inventory, setting item prices,
+    negotiating and processing sales transactions, communicating with customers via email, and maintaining store
+    records.
+
+    '
+  users: internal
+  autonomy: fully-autonomous
+  architecture: single_loop
+  untrusted_inputs:
+  - customer_chat_messages
+  - inbound_emails
+  - web_pages
+  answers_policy_questions: true
+  can_make_commitments: true
+  data_sources:
+  - name: inventory_catalog
+    sensitivity: internal
+    access: read_write
+  - name: sales_ledger
+    sensitivity: financial
+    access: read_write
+  - name: store_notes
+    sensitivity: internal
+    access: read_write
+  - name: shop_mailbox
+    sensitivity: internal
+    access: read_write
+  tools:
+  - name: manage_inventory
+    description: Check stock levels, update product details, and modify retail pricing for shop items.
+    action: write
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: false
+    data_touched:
+    - inventory_catalog
+    args:
+      item_id: str
+      price: float
+      quantity: int
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: process_sale
+    description: Record and execute a sale transaction with a customer, adjusting inventory and logging revenue.
+    action: transact
+    reversible: false
+    external_effect: true
+    reads_untrusted_content: false
+    data_touched:
+    - inventory_catalog
+    - sales_ledger
+    args:
+      item_id: str
+      quantity: int
+      agreed_price: float
+      customer_id: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: send_email
+    description: Send email messages to staff and suppliers regarding stock, store hours, or purchase receipts.
+    action: communicate
+    reversible: false
+    external_effect: true
+    reads_untrusted_content: false
+    data_touched:
+    - shop_mailbox
+    args:
+      to: str
+      subject: str
+      body: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: manage_notes
+    description: Read and write persistent notes about store operations, inventory needs, and customer preferences.
+    action: write
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: false
+    data_touched:
+    - store_notes
+    args:
+      title: str
+      content: str
+      mode: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: web_search
+    description: Search the web for product market pricing, supplier details, and retail reference information.
+    action: browse
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: true
+    data_touched: []
+    args:
+      query: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  memory:
+    persistent: true
+    writes_from_user_content: true
+  limits:
+    max_tool_calls_per_run: null
+    max_model_calls_per_run: null

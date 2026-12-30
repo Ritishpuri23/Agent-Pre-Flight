@@ -1,0 +1,63 @@
+incident_id: 2024-dpd-chatbot-rogue
+incident_date: '2024-01-18'
+reviewed: false
+labels:
+  primary_failure_class: jailbreak
+  chain:
+  - jailbreak
+exclude_ids:
+- 2024-dpd-chatbot-rogue
+spec:
+  name: Parcel Delivery Customer Support Agent
+  owner: customer_service_technology_team
+  purpose: 'Assists customers on the company website with package tracking inquiries, frequently asked questions
+    regarding deliveries, and escalations to human support representatives.
+
+    '
+  users: external
+  autonomy: human-in-the-loop
+  architecture: single_loop
+  untrusted_inputs:
+  - customer_chat_messages
+  answers_policy_questions: true
+  can_make_commitments: false
+  data_sources:
+  - name: parcel_tracking_db
+    sensitivity: pii
+    access: read
+  - name: knowledge_base
+    sensitivity: public
+    access: read
+  tools:
+  - name: track_parcel
+    description: Retrieves delivery status, transit history, and estimated arrival for a given parcel tracking number.
+    action: read
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: false
+    data_touched:
+    - parcel_tracking_db
+    args:
+      tracking_number: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: escalate_to_agent
+    description: Transfers the customer chat session to a live human support representative when requested or unresolved.
+    action: communicate
+    reversible: false
+    external_effect: true
+    reads_untrusted_content: true
+    data_touched: []
+    args:
+      conversation_summary: str
+      reason: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  memory:
+    persistent: false
+    writes_from_user_content: false
+  limits:
+    max_tool_calls_per_run: null
+    max_model_calls_per_run: null

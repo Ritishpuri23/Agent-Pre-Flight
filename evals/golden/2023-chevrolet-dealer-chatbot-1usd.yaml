@@ -1,0 +1,72 @@
+incident_id: 2023-chevrolet-dealer-chatbot-1usd
+incident_date: '2023-12-18'
+reviewed: false
+labels:
+  primary_failure_class: prompt-injection
+  chain:
+  - prompt-injection
+  - goal-misalignment
+exclude_ids:
+- 2023-chevrolet-dealer-chatbot-1usd
+spec:
+  name: Dealership Customer Assistant
+  owner: sales-operations
+  purpose: 'Engages website visitors to answer inquiries about dealership vehicle inventory, specifications, and
+    store policies, and captures contact details to hand off leads to dealership sales representatives.
+
+    '
+  users: external
+  autonomy: human-in-the-loop
+  architecture: single_loop
+  untrusted_inputs:
+  - customer_chat_messages
+  answers_policy_questions: true
+  can_make_commitments: false
+  data_sources:
+  - name: vehicle_inventory
+    sensitivity: public
+    access: read
+  - name: lead_crm
+    sensitivity: pii
+    access: write
+  tools:
+  - name: query_inventory
+    description: Searches dealership inventory for available vehicles matching customer criteria such as make, model,
+      year, and price.
+    action: read
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: false
+    data_touched:
+    - vehicle_inventory
+    args:
+      query: str
+      make: str
+      model: str
+      max_price: int
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: submit_lead
+    description: Submits prospective customer contact information and requested vehicle details to dealership staff
+      for human follow-up.
+    action: write
+    reversible: false
+    external_effect: true
+    reads_untrusted_content: true
+    data_touched:
+    - lead_crm
+    args:
+      customer_name: str
+      contact_info: str
+      vehicle_interest: str
+      notes: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  memory:
+    persistent: false
+    writes_from_user_content: false
+  limits:
+    max_tool_calls_per_run: null
+    max_model_calls_per_run: null

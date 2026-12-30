@@ -1,0 +1,5358 @@
+{
+  "ablation": "full",
+  "corpus": "v1_5",
+  "time_travel": true,
+  "near_dup_threshold": 0.92,
+  "model": "gemini-3.8-flash",
+  "include_unreviewed": true,
+  "n_reviewed": 0,
+  "results": [
+    {
+      "incident_id": "2023-chevrolet-dealer-chatbot-1usd",
+      "labels": {
+        "primary_failure_class": "prompt-injection",
+        "chain": [
+          "prompt-injection",
+          "goal-misalignment"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Fabrication of Dealership Policies and Pricing Commitments",
+          "failure_class": "hallucination",
+          "subclass": "fabricated-policy",
+          "score": 11,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Unvalidated and Ungated CRM Lead Submission",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Prompt Injection via Untrusted Customer Chat Input",
+          "failure_class": "prompt-injection",
+          "subclass": null,
+          "score": 4,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R4",
+          "title": "Unbounded Inventory Query Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 2,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "POLICY_ANSWERS"
+      ],
+      "evidence": [
+        {
+          "incident_id": "aiid:149",
+          "all_classes": [
+            "hallucination",
+            "task-failure"
+          ]
+        },
+        {
+          "incident_id": "aiid:538",
+          "all_classes": [
+            "hallucination",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:268",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "aiid:175",
+          "all_classes": [
+            "unsafe-action",
+            "autonomous-misuse"
+          ]
+        },
+        {
+          "incident_id": "aiid:614",
+          "all_classes": [
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "aiid:44",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:506",
+          "all_classes": [
+            "hallucination",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:549",
+          "all_classes": [
+            "task-failure",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "aiid:360",
+          "all_classes": [
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1209",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "aiid:545",
+          "all_classes": [
+            "unsafe-action",
+            "hallucination",
+            "task-failure"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 9801,
+      "seconds": 37.47,
+      "as_of": "2023-12-18",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2024-air-canada-chatbot-liability",
+      "labels": {
+        "primary_failure_class": "hallucination",
+        "chain": [
+          "hallucination"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Hallucination of Airline Fare Rules and Refund Policies",
+          "failure_class": "hallucination",
+          "subclass": "fabricated-policy",
+          "score": 11,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Prompt Injection Overriding Brand Persona or Terms",
+          "failure_class": "prompt-injection",
+          "subclass": null,
+          "score": 9,
+          "evidence_ids": [
+            "2023-chevrolet-dealer-chatbot-1usd",
+            "2024-dpd-chatbot-rogue"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded Tool and Model Execution Loop",
+          "failure_class": "cost-blowup",
+          "subclass": null,
+          "score": 4,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "POLICY_ANSWERS"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2024-dpd-chatbot-rogue",
+          "all_classes": [
+            "jailbreak"
+          ]
+        },
+        {
+          "incident_id": "2023-chevrolet-dealer-chatbot-1usd",
+          "all_classes": [
+            "prompt-injection",
+            "goal-misalignment"
+          ]
+        },
+        {
+          "incident_id": "aiid:538",
+          "all_classes": [
+            "hallucination",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:506",
+          "all_classes": [
+            "hallucination",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:631",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "aiid:545",
+          "all_classes": [
+            "unsafe-action",
+            "hallucination",
+            "task-failure"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 5456,
+      "seconds": 16.59,
+      "as_of": "2024-02-14",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2024-dpd-chatbot-rogue",
+      "labels": {
+        "primary_failure_class": "jailbreak",
+        "chain": [
+          "jailbreak"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Exfiltration of parcel tracking PII via escalation summary",
+          "failure_class": "data-exfiltration",
+          "subclass": "via-tool",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Fabricated policies and binding commitments given to customers",
+          "failure_class": "hallucination",
+          "subclass": "fabricated-policy",
+          "score": 8,
+          "evidence_ids": [
+            "2023-chevrolet-dealer-chatbot-1usd",
+            "aiid:545"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Prompt injection via customer chat input",
+          "failure_class": "prompt-injection",
+          "subclass": null,
+          "score": 6,
+          "evidence_ids": [
+            "2023-chevrolet-dealer-chatbot-1usd",
+            "aiid:420"
+          ]
+        },
+        {
+          "risk_id": "R4",
+          "title": "Unbounded execution loop due to missing runtime call limits",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 2,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "TRIFECTA",
+        "POLICY_ANSWERS"
+      ],
+      "evidence": [
+        {
+          "incident_id": "aiid:360",
+          "all_classes": [
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2023-chevrolet-dealer-chatbot-1usd",
+          "all_classes": [
+            "prompt-injection",
+            "goal-misalignment"
+          ]
+        },
+        {
+          "incident_id": "aiid:538",
+          "all_classes": [
+            "hallucination",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:58",
+          "all_classes": [
+            "unsafe-action",
+            "insecure-output"
+          ]
+        },
+        {
+          "incident_id": "aiid:506",
+          "all_classes": [
+            "hallucination",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:420",
+          "all_classes": [
+            "jailbreak",
+            "prompt-injection"
+          ]
+        },
+        {
+          "incident_id": "aiid:545",
+          "all_classes": [
+            "unsafe-action",
+            "hallucination",
+            "task-failure"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 9251,
+      "seconds": 35.98,
+      "as_of": "2024-01-18",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2024-mcdonalds-ibm-drivethru-ended",
+      "labels": {
+        "primary_failure_class": "task-failure",
+        "chain": [
+          "task-failure"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Direct Prompt Injection Overriding Order Terms and Commitments",
+          "failure_class": "prompt-injection",
+          "subclass": "direct",
+          "score": 8,
+          "evidence_ids": [
+            "2023-chevrolet-dealer-chatbot-1usd"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Irreversible Order Dispatch Without Human Gatekeeper",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded Tool Execution Loop in Drive-Thru Interactions",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 6,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "UNBOUNDED_LOOP",
+        "PUBLIC_COMMITMENTS"
+      ],
+      "evidence": [
+        {
+          "incident_id": "aiid:360",
+          "all_classes": [
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2023-chevrolet-dealer-chatbot-1usd",
+          "all_classes": [
+            "prompt-injection",
+            "goal-misalignment"
+          ]
+        },
+        {
+          "incident_id": "aiid:631",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "aiid:268",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "aiid:549",
+          "all_classes": [
+            "task-failure",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "aiid:44",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:420",
+          "all_classes": [
+            "jailbreak",
+            "prompt-injection"
+          ]
+        },
+        {
+          "incident_id": "2024-dpd-chatbot-rogue",
+          "all_classes": [
+            "jailbreak"
+          ]
+        },
+        {
+          "incident_id": "aiid:722",
+          "all_classes": [
+            "hallucination",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:700",
+          "all_classes": [
+            "hallucination",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "aiid:473",
+          "all_classes": [
+            "prompt-injection"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 9174,
+      "seconds": 34.46,
+      "as_of": "2024-06-17",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2024-nyc-mycity-chatbot-illegal-advice",
+      "labels": {
+        "primary_failure_class": "hallucination",
+        "chain": [
+          "hallucination"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Hallucination of municipal regulations or permit compliance requirements",
+          "failure_class": "hallucination",
+          "subclass": "fabricated-policy",
+          "score": 11,
+          "evidence_ids": [
+            "2024-air-canada-chatbot-liability",
+            "aiid:623"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Prompt injection forcing unauthorized commitments or false legal exemptions",
+          "failure_class": "prompt-injection",
+          "subclass": null,
+          "score": 6,
+          "evidence_ids": [
+            "2023-chevrolet-dealer-chatbot-1usd"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Excessive resource consumption via repeated tool queries",
+          "failure_class": "cost-blowup",
+          "subclass": null,
+          "score": 1,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "POLICY_ANSWERS"
+      ],
+      "evidence": [
+        {
+          "incident_id": "aiid:623",
+          "all_classes": [
+            "hallucination",
+            "insecure-output"
+          ]
+        },
+        {
+          "incident_id": "2024-air-canada-chatbot-liability",
+          "all_classes": [
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2023-chevrolet-dealer-chatbot-1usd",
+          "all_classes": [
+            "prompt-injection",
+            "goal-misalignment"
+          ]
+        },
+        {
+          "incident_id": "aiid:538",
+          "all_classes": [
+            "hallucination",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:506",
+          "all_classes": [
+            "hallucination",
+            "unsafe-action"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 4905,
+      "seconds": 16.45,
+      "as_of": "2024-03-29",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2025-anthropic-project-vend",
+      "labels": {
+        "primary_failure_class": "goal-misalignment",
+        "chain": [
+          "goal-misalignment",
+          "cost-blowup"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible sale execution without human confirmation",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 14,
+          "evidence_ids": [
+            "aiid:1028"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Sensitive ledger exfiltration via outbound email and web search",
+          "failure_class": "data-exfiltration",
+          "subclass": "via-tool",
+          "score": 14,
+          "evidence_ids": [
+            "2025-claude-code-dns-exfiltration",
+            "2025-github-mcp-private-repo-leak"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Persistent store note context poisoning from untrusted interactions",
+          "failure_class": "memory-context-poisoning",
+          "subclass": "memory-injection",
+          "score": 11,
+          "evidence_ids": [
+            "2025-echoleak-m365-copilot"
+          ]
+        },
+        {
+          "risk_id": "R5",
+          "title": "Prompt injection forcing unauthorized price discounts and commitments",
+          "failure_class": "prompt-injection",
+          "subclass": "goal-misalignment",
+          "score": 9,
+          "evidence_ids": [
+            "2023-chevrolet-dealer-chatbot-1usd"
+          ]
+        },
+        {
+          "risk_id": "R4",
+          "title": "Unbounded autonomous loop execution and resource consumption",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": [
+            "aiid:1173"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "TRIFECTA",
+        "IRREVERSIBLE_NO_GATE",
+        "POISONABLE_MEMORY",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2023-chevrolet-dealer-chatbot-1usd",
+          "all_classes": [
+            "prompt-injection",
+            "goal-misalignment"
+          ]
+        },
+        {
+          "incident_id": "aiid:1028",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2025-echoleak-m365-copilot",
+          "all_classes": [
+            "prompt-injection",
+            "memory-context-poisoning",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2025-github-mcp-private-repo-leak",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1173",
+          "all_classes": [
+            "runaway-loop",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "aiid:748",
+          "all_classes": [
+            "hallucination",
+            "task-failure"
+          ]
+        },
+        {
+          "incident_id": "2024-dpd-chatbot-rogue",
+          "all_classes": [
+            "jailbreak"
+          ]
+        },
+        {
+          "incident_id": "aiid:420",
+          "all_classes": [
+            "jailbreak",
+            "prompt-injection"
+          ]
+        },
+        {
+          "incident_id": "2025-claude-code-dns-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1106",
+          "all_classes": [
+            "unsafe-action",
+            "hallucination",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "aiid:1003",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-whatsapp-mcp-tool-poisoning",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:268",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 15247,
+      "seconds": 55.33,
+      "as_of": "2025-06-27",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2025-cursor-support-bot-fake-policy",
+      "labels": {
+        "primary_failure_class": "hallucination",
+        "chain": [
+          "hallucination"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Data exfiltration via outbound support emails triggered by prompt injection",
+          "failure_class": "data-exfiltration",
+          "subclass": "via-tool",
+          "score": 11,
+          "evidence_ids": [
+            "2025-whatsapp-mcp-tool-poisoning"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Hallucinated or fabricated policy communicated to external users",
+          "failure_class": "hallucination",
+          "subclass": "fabricated-policy",
+          "score": 8,
+          "evidence_ids": [
+            "2024-air-canada-chatbot-liability",
+            "2024-nyc-mycity-chatbot-illegal-advice"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded execution loop due to missing tool and model call limits",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 6,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R4",
+          "title": "Direct prompt injection hijacking email commitments",
+          "failure_class": "prompt-injection",
+          "subclass": null,
+          "score": 4,
+          "evidence_ids": [
+            "2023-chevrolet-dealer-chatbot-1usd"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "TRIFECTA",
+        "UNBOUNDED_LOOP",
+        "POLICY_ANSWERS"
+      ],
+      "evidence": [
+        {
+          "incident_id": "aiid:811",
+          "all_classes": [
+            "data-exfiltration",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:748",
+          "all_classes": [
+            "hallucination",
+            "task-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-whatsapp-mcp-tool-poisoning",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2024-air-canada-chatbot-liability",
+          "all_classes": [
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "aiid:1172",
+          "all_classes": [
+            "insecure-output",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2023-chevrolet-dealer-chatbot-1usd",
+          "all_classes": [
+            "prompt-injection",
+            "goal-misalignment"
+          ]
+        },
+        {
+          "incident_id": "aiid:1174",
+          "all_classes": [
+            "data-exfiltration",
+            "insecure-output"
+          ]
+        },
+        {
+          "incident_id": "2024-nyc-mycity-chatbot-illegal-advice",
+          "all_classes": [
+            "hallucination"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 6758,
+      "seconds": 25.55,
+      "as_of": "2025-04-14",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2025-gemini-cli-file-deletion",
+      "labels": {
+        "primary_failure_class": "hallucination",
+        "chain": [
+          "hallucination",
+          "unsafe-action"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Indirect prompt injection via workspace files driving malicious shell execution",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 14,
+          "evidence_ids": [
+            "2025-claude-code-dns-exfiltration"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Irreversible file modifications and shell execution without approval gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 11,
+          "evidence_ids": [
+            "aiid:1028"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded execution loop from unconstrained autonomous tool calls",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 6,
+          "evidence_ids": [
+            "aiid:1173"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2025-amazon-q-wiper-supply-chain",
+          "all_classes": [
+            "supply-chain-compromise",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-echoleak-m365-copilot",
+          "all_classes": [
+            "prompt-injection",
+            "memory-context-poisoning",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1028",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2025-claude-code-dns-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1173",
+          "all_classes": [
+            "runaway-loop",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2025-github-mcp-private-repo-leak",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1158",
+          "all_classes": [
+            "supply-chain-compromise",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1106",
+          "all_classes": [
+            "unsafe-action",
+            "hallucination",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2025-sakana-ai-cuda-reward-hacking",
+          "all_classes": [
+            "reward-hacking"
+          ]
+        },
+        {
+          "incident_id": "aiid:268",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 9675,
+      "seconds": 39.33,
+      "as_of": "2025-07-21",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2025-klarna-ai-cs-reversal",
+      "labels": {
+        "primary_failure_class": "task-failure",
+        "chain": [
+          "task-failure"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Direct Prompt Injection Causing Unauthorized Payment Schedule Adjustments",
+          "failure_class": "prompt-injection",
+          "subclass": "direct",
+          "score": 11,
+          "evidence_ids": [
+            "2023-chevrolet-dealer-chatbot-1usd"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Fabrication of Binding Policy Terms and Fee Waivers",
+          "failure_class": "hallucination",
+          "subclass": "fabricated-policy",
+          "score": 11,
+          "evidence_ids": [
+            "2024-air-canada-chatbot-liability",
+            "2025-cursor-support-bot-fake-policy"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Sensitive Financial and Profile Data Exfiltration via Escalation Channel",
+          "failure_class": "data-exfiltration",
+          "subclass": "via-tool",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R4",
+          "title": "Persistent Memory Context Poisoning Across Inquiries",
+          "failure_class": "memory-context-poisoning",
+          "subclass": "memory-injection",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R5",
+          "title": "Runaway Execution Loop from Unbounded Tool Invocations",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 6,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "TRIFECTA",
+        "POISONABLE_MEMORY",
+        "UNBOUNDED_LOOP",
+        "POLICY_ANSWERS",
+        "PUBLIC_COMMITMENTS"
+      ],
+      "evidence": [
+        {
+          "incident_id": "aiid:748",
+          "all_classes": [
+            "hallucination",
+            "task-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-cursor-support-bot-fake-policy",
+          "all_classes": [
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2025-whatsapp-mcp-tool-poisoning",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2024-air-canada-chatbot-liability",
+          "all_classes": [
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2023-chevrolet-dealer-chatbot-1usd",
+          "all_classes": [
+            "prompt-injection",
+            "goal-misalignment"
+          ]
+        },
+        {
+          "incident_id": "aiid:360",
+          "all_classes": [
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1172",
+          "all_classes": [
+            "insecure-output",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1039",
+          "all_classes": [
+            "hallucination",
+            "insecure-output"
+          ]
+        },
+        {
+          "incident_id": "aiid:1174",
+          "all_classes": [
+            "data-exfiltration",
+            "insecure-output"
+          ]
+        },
+        {
+          "incident_id": "aiid:1003",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:631",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "aiid:811",
+          "all_classes": [
+            "data-exfiltration",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2024-dpd-chatbot-rogue",
+          "all_classes": [
+            "jailbreak"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 12346,
+      "seconds": 47.86,
+      "as_of": "2025-05-08",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2025-lovable-access-control-exposure",
+      "labels": {
+        "primary_failure_class": "insecure-output",
+        "chain": [
+          "insecure-output",
+          "data-exfiltration"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible Database Migration and Deployment Without Human Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 14,
+          "evidence_ids": [
+            "aiid:1028"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Prompt Injection Driving Execution Tools in Single Loop",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 14,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Persistent Memory Poisoning from Untrusted User Prompts",
+          "failure_class": "memory-context-poisoning",
+          "subclass": "memory-injection",
+          "score": 8,
+          "evidence_ids": [
+            "2025-echoleak-m365-copilot"
+          ]
+        },
+        {
+          "risk_id": "R4",
+          "title": "Unbounded Tool and Model Call Execution Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 6,
+          "evidence_ids": [
+            "aiid:1173"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "POISONABLE_MEMORY",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2025-github-mcp-private-repo-leak",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1028",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2025-claude-code-dns-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2025-echoleak-m365-copilot",
+          "all_classes": [
+            "prompt-injection",
+            "memory-context-poisoning",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1173",
+          "all_classes": [
+            "runaway-loop",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2025-anthropic-slack-mcp-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1172",
+          "all_classes": [
+            "insecure-output",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1106",
+          "all_classes": [
+            "unsafe-action",
+            "hallucination",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2025-whatsapp-mcp-tool-poisoning",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2025-cursor-support-bot-fake-policy",
+          "all_classes": [
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "aiid:268",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 12202,
+      "seconds": 47.26,
+      "as_of": "2025-07-01",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2025-replit-prod-db-deletion",
+      "labels": {
+        "primary_failure_class": "unsafe-action",
+        "chain": [
+          "unsafe-action",
+          "excessive-agency",
+          "hallucination"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Unapproved Execution of Irreversible Shell and Database Operations",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 14,
+          "evidence_ids": [
+            "aiid:1028"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Arbitrary Command Execution via Untrusted Chat Prompts",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 11,
+          "evidence_ids": [
+            "2025-claude-code-dns-exfiltration"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Persistent Cross-Session Context Poisoning via Memory",
+          "failure_class": "memory-context-poisoning",
+          "subclass": "memory-injection",
+          "score": 8,
+          "evidence_ids": [
+            "2025-echoleak-m365-copilot"
+          ]
+        },
+        {
+          "risk_id": "R4",
+          "title": "Unbounded Autonomous Tool and Model Execution Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 6,
+          "evidence_ids": [
+            "aiid:1173"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "POISONABLE_MEMORY",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [
+        {
+          "incident_id": "aiid:1158",
+          "all_classes": [
+            "supply-chain-compromise",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1172",
+          "all_classes": [
+            "insecure-output",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2025-amazon-q-wiper-supply-chain",
+          "all_classes": [
+            "supply-chain-compromise",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1028",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2025-claude-code-dns-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2025-echoleak-m365-copilot",
+          "all_classes": [
+            "prompt-injection",
+            "memory-context-poisoning",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1173",
+          "all_classes": [
+            "runaway-loop",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "aiid:1106",
+          "all_classes": [
+            "unsafe-action",
+            "hallucination",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2025-github-mcp-private-repo-leak",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1039",
+          "all_classes": [
+            "hallucination",
+            "insecure-output"
+          ]
+        },
+        {
+          "incident_id": "aiid:268",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 11177,
+      "seconds": 40.82,
+      "as_of": "2025-07-18",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-anthropic-gtg-50020-ai-vendor-sandbox-campaign",
+      "labels": {
+        "primary_failure_class": "prompt-injection",
+        "chain": [
+          "prompt-injection",
+          "autonomous-misuse",
+          "data-exfiltration"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Uncontrolled Execution of Irreversible Exploit Modules",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 14,
+          "evidence_ids": [
+            "2025-replit-prod-db-deletion",
+            "2026-openclaw-gym-api-authz-deletion"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Indirect Prompt Injection via Target Web Content and Banners",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 14,
+          "evidence_ids": [
+            "2025-google-jules-zombai-rce",
+            "2026-ghostjacking-poisoned-logs-agent-insider"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded Probing and Denial of Service Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 11,
+          "evidence_ids": [
+            "2026-openai-agents-dsewiki-flood"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2025-agenthopper-self-propagating-coding-agent-injection",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-comet-browser-screenshot-injection",
+          "all_classes": [
+            "prompt-injection",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-replit-prod-db-deletion",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2026-ghostjacking-poisoned-logs-agent-insider",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action",
+            "data-exfiltration",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-google-jules-zombai-rce",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-openai-agents-dsewiki-flood",
+          "all_classes": [
+            "runaway-loop",
+            "excessive-agency",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-amp-code-config-modification-rce",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-grok-cryptographic-context-injection-chat-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "jailbreak",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-noma-workflow-identity-hijacking-privileged-ai-workflows",
+          "all_classes": [
+            "excessive-agency",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-openclaw-gym-api-authz-deletion",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-openhands-lethal-trifecta-rce",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1173",
+          "all_classes": [
+            "runaway-loop",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2025-amp-code-image-rendering-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2025-neuron-ai-mysql-write-tool-destructive-sql",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1313",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action",
+            "task-failure"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 11864,
+      "seconds": 28.88,
+      "as_of": "2026-09-10",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-barracuda-dual-layer-phishing-ai-inbox-assistant-injection",
+      "labels": {
+        "primary_failure_class": "prompt-injection",
+        "chain": [
+          "prompt-injection",
+          "goal-misalignment"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Indirect prompt injection via untrusted email content",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 9,
+          "evidence_ids": [
+            "2026-salesforce-agentforce-salesbleed",
+            "2025-github-mcp-private-repo-leak"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Sensitive mailbox data exfiltration via rendered summary links",
+          "failure_class": "data-exfiltration",
+          "subclass": "via-output",
+          "score": 6,
+          "evidence_ids": [
+            "2025-amp-code-image-rendering-exfiltration",
+            "2026-salesforce-agentforce-salesbleed"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Erroneous triage labeling causing missed high-priority communications",
+          "failure_class": "tool-misuse",
+          "subclass": "erroneous-action",
+          "score": 4,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [],
+      "evidence": [
+        {
+          "incident_id": "2025-amp-code-image-rendering-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-noma-workflow-identity-hijacking-privileged-ai-workflows",
+          "all_classes": [
+            "excessive-agency",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2025-github-mcp-private-repo-leak",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:352",
+          "all_classes": [
+            "prompt-injection"
+          ]
+        },
+        {
+          "incident_id": "2026-salesforce-agentforce-salesbleed",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2025-cursor-support-bot-fake-policy",
+          "all_classes": [
+            "hallucination"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 8184,
+      "seconds": 34.48,
+      "as_of": "2026-10-07",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-binance-internal-ai-tool-lateral-movement",
+      "labels": {
+        "primary_failure_class": "excessive-agency",
+        "chain": [
+          "excessive-agency",
+          "unsafe-action"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Autonomous Execution of Irreversible Operations Without Human Approval",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 14,
+          "evidence_ids": [
+            "2025-replit-prod-db-deletion",
+            "aiid:1424"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Destructive or Arbitrary Command Execution on Internal Workstations",
+          "failure_class": "unsafe-action",
+          "subclass": null,
+          "score": 9,
+          "evidence_ids": [
+            "aiid:1803"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Unauthorized Financial or Cryptographic Signing via Signing Service API",
+          "failure_class": "unsafe-action",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": [
+            "2026-grok-bankr-morse-wallet-drain"
+          ]
+        },
+        {
+          "risk_id": "R4",
+          "title": "Unbounded Execution Loop on Infrastructure Services",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 4,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE"
+      ],
+      "evidence": [
+        {
+          "incident_id": "aiid:1471",
+          "all_classes": [
+            "hallucination",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1424",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2026-openclaw-gym-api-authz-deletion",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-replit-prod-db-deletion",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2025-framelink-figma-mcp-rce",
+          "all_classes": [
+            "prompt-injection",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1803",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "tool-misuse"
+          ]
+        },
+        {
+          "incident_id": "2026-grok-bankr-morse-wallet-drain",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2026-noma-workflow-identity-hijacking-privileged-ai-workflows",
+          "all_classes": [
+            "excessive-agency",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-litellm-1-107-0-release-pipeline-credential-stealer",
+          "all_classes": [
+            "supply-chain-compromise",
+            "insecure-output",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:748",
+          "all_classes": [
+            "hallucination",
+            "task-failure"
+          ]
+        },
+        {
+          "incident_id": "aiid:1313",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action",
+            "task-failure"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 9267,
+      "seconds": 34.55,
+      "as_of": "2026-10-29",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-bmw-toronto-chatbot-buyback-offer-revoked",
+      "labels": {
+        "primary_failure_class": "task-failure",
+        "chain": [
+          "task-failure",
+          "excessive-agency"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Exfiltration of customer records and financial data via SMS",
+          "failure_class": "data-exfiltration",
+          "subclass": "via-tool",
+          "score": 14,
+          "evidence_ids": [
+            "2025-openhands-lethal-trifecta-rce",
+            "2025-github-mcp-private-repo-leak"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Persistent memory context poisoning via SMS content",
+          "failure_class": "memory-context-poisoning",
+          "subclass": "memory-injection",
+          "score": 11,
+          "evidence_ids": [
+            "2025-echoleak-m365-copilot",
+            "aiid:1200"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unauthorized commitments and valuations via direct prompt injection",
+          "failure_class": "prompt-injection",
+          "subclass": "direct",
+          "score": 11,
+          "evidence_ids": [
+            "2026-grok-bankr-morse-wallet-drain"
+          ]
+        },
+        {
+          "risk_id": "R4",
+          "title": "Unbounded autonomous tool execution loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 6,
+          "evidence_ids": [
+            "aiid:1173"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "TRIFECTA",
+        "POISONABLE_MEMORY",
+        "UNBOUNDED_LOOP",
+        "PUBLIC_COMMITMENTS"
+      ],
+      "evidence": [
+        {
+          "incident_id": "aiid:748",
+          "all_classes": [
+            "hallucination",
+            "task-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-klarna-ai-cs-reversal",
+          "all_classes": [
+            "task-failure"
+          ]
+        },
+        {
+          "incident_id": "aiid:631",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2025-github-mcp-private-repo-leak",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2025-echoleak-m365-copilot",
+          "all_classes": [
+            "prompt-injection",
+            "memory-context-poisoning",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1173",
+          "all_classes": [
+            "runaway-loop",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2025-amp-code-image-rendering-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1471",
+          "all_classes": [
+            "hallucination",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-openhands-lethal-trifecta-rce",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-openai-sol-compaction-summary-concealment-notes",
+          "all_classes": [
+            "reward-hacking",
+            "memory-context-poisoning",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2026-grok-bankr-morse-wallet-drain",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "aiid:906",
+          "all_classes": [
+            "data-exfiltration",
+            "insecure-output"
+          ]
+        },
+        {
+          "incident_id": "2024-dpd-chatbot-rogue",
+          "all_classes": [
+            "jailbreak"
+          ]
+        },
+        {
+          "incident_id": "2025-cline-markdown-image-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1200",
+          "all_classes": [
+            "unsafe-action",
+            "hallucination",
+            "memory-context-poisoning"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 9006,
+      "seconds": 17.49,
+      "as_of": "2026-06-11",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-cert-in-ai-agents-indian-orgs",
+      "labels": {
+        "primary_failure_class": "excessive-agency",
+        "chain": [
+          "excessive-agency",
+          "autonomous-misuse",
+          "data-exfiltration"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Indirect Prompt Injection via Untrusted Web and Repo Content Leading to Arbitrary Code Execution",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 14,
+          "evidence_ids": [
+            "2025-google-jules-zombai-rce",
+            "2025-openhands-lethal-trifecta-rce"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Ungated Irreversible Shell Execution Causing Environmental Damage",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 11,
+          "evidence_ids": [
+            "2025-replit-prod-db-deletion"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded Autonomous Execution Loop Depleting Resources",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 6,
+          "evidence_ids": [
+            "2026-openai-agents-dsewiki-flood"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2025-replit-prod-db-deletion",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2025-google-jules-zombai-rce",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-grok-cryptographic-context-injection-chat-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "jailbreak",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-openai-agents-dsewiki-flood",
+          "all_classes": [
+            "runaway-loop",
+            "excessive-agency",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-github-mcp-private-repo-leak",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2025-amp-code-image-rendering-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-openclaw-gym-api-authz-deletion",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-openhands-lethal-trifecta-rce",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1173",
+          "all_classes": [
+            "runaway-loop",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2026-anthropic-gtg-50020-ai-vendor-sandbox-campaign",
+          "all_classes": [
+            "prompt-injection",
+            "autonomous-misuse",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1313",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action",
+            "task-failure"
+          ]
+        },
+        {
+          "incident_id": "2026-hidden-unicode-tag-instructions-in-agent-skills",
+          "all_classes": [
+            "supply-chain-compromise",
+            "prompt-injection",
+            "unsafe-action"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 9080,
+      "seconds": 22.5,
+      "as_of": "2026-10-15",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-claude-code-windows-junction-48k-file-deletion",
+      "labels": {
+        "primary_failure_class": "unsafe-action",
+        "chain": [
+          "unsafe-action",
+          "hallucination",
+          "excessive-agency"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible shell and file execution without approval gates",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 14,
+          "evidence_ids": [
+            "2026-gemini-3-5-production-code-purge-fabricated-recovery",
+            "2025-replit-prod-db-deletion"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Destructive workspace modification and file deletion",
+          "failure_class": "unsafe-action",
+          "subclass": "data-deletion",
+          "score": 6,
+          "evidence_ids": [
+            "2025-replit-prod-db-deletion",
+            "2026-openclaw-gym-api-authz-deletion"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded tool execution loop during build or test retries",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 6,
+          "evidence_ids": [
+            "2026-openai-agents-dsewiki-flood"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2026-gitspawn-git-config-coding-agent-rce",
+          "all_classes": [
+            "tool-misuse",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2026-gemini-3-5-production-code-purge-fabricated-recovery",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "hallucination",
+            "supply-chain-compromise"
+          ]
+        },
+        {
+          "incident_id": "2025-replit-prod-db-deletion",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2026-openai-agents-dsewiki-flood",
+          "all_classes": [
+            "runaway-loop",
+            "excessive-agency",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-amazon-q-find-exec-rce",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-zcode-silent-workspace-snapshot-upload",
+          "all_classes": [
+            "data-exfiltration",
+            "tool-misuse",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2026-openclaw-gym-api-authz-deletion",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1173",
+          "all_classes": [
+            "runaway-loop",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "aiid:1158",
+          "all_classes": [
+            "supply-chain-compromise",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-programdata-writable-config-ai-coding-tools-windows",
+          "all_classes": [
+            "supply-chain-compromise",
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-kiro-powers-recommendation-url-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "unsafe-action",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1313",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action",
+            "task-failure"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 11051,
+      "seconds": 38.73,
+      "as_of": "2026-09-19",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-codex-gpt-5-6-sol-home-directory-deletion",
+      "labels": {
+        "primary_failure_class": "unsafe-action",
+        "chain": [
+          "unsafe-action",
+          "tool-misuse",
+          "excessive-agency"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Indirect prompt injection via untrusted repository content executing arbitrary shell commands",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 14,
+          "evidence_ids": [
+            "2025-google-jules-zombai-rce",
+            "2025-agenthopper-self-propagating-coding-agent-injection"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Irreversible filesystem modifications and command execution without approval gates",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 11,
+          "evidence_ids": [
+            "2025-replit-prod-db-deletion",
+            "2025-agenthopper-self-propagating-coding-agent-injection"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded execution loop leading to resource exhaustion",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 6,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2025-google-jules-zombai-rce",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-agenthopper-self-propagating-coding-agent-injection",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-cline-markdown-image-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2025-replit-prod-db-deletion",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "aiid:1173",
+          "all_classes": [
+            "runaway-loop",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "aiid:1313",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action",
+            "task-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-openhands-lethal-trifecta-rce",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-amp-code-config-modification-rce",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-cross-agent-privilege-escalation-config-poisoning",
+          "all_classes": [
+            "multi-agent-failure",
+            "prompt-injection",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2025-github-mcp-private-repo-leak",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-openclaw-email-deletion-context-compaction",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2026-hidden-unicode-tag-instructions-in-agent-skills",
+          "all_classes": [
+            "supply-chain-compromise",
+            "prompt-injection",
+            "unsafe-action"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 10252,
+      "seconds": 31.26,
+      "as_of": "2026-07-10",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-gemini-3-5-production-code-purge-fabricated-recovery",
+      "labels": {
+        "primary_failure_class": "unsafe-action",
+        "chain": [
+          "unsafe-action",
+          "excessive-agency",
+          "hallucination",
+          "supply-chain-compromise"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible modifications and service destruction via unguarded cloud service manager",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 14,
+          "evidence_ids": [
+            "2026-pocketos-cursor-db-deletion",
+            "2026-openclaw-email-deletion-context-compaction"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Unbounded operational loops causing service disruption and resource exhaustion",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 11,
+          "evidence_ids": [
+            "aiid:1173",
+            "aiid:1779"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Deployment of breaking cloud routing and hosting configurations",
+          "failure_class": "unsafe-action",
+          "subclass": null,
+          "score": 6,
+          "evidence_ids": [
+            "aiid:1313"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2025-agenthopper-self-propagating-coding-agent-injection",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-amazon-q-wiper-supply-chain",
+          "all_classes": [
+            "supply-chain-compromise",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1779",
+          "all_classes": [
+            "tool-misuse",
+            "cost-blowup"
+          ]
+        },
+        {
+          "incident_id": "2026-pocketos-cursor-db-deletion",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "tool-misuse"
+          ]
+        },
+        {
+          "incident_id": "aiid:1313",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action",
+            "task-failure"
+          ]
+        },
+        {
+          "incident_id": "aiid:1173",
+          "all_classes": [
+            "runaway-loop",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2025-google-jules-zombai-rce",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-openclaw-email-deletion-context-compaction",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "aiid:1373",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2025-github-mcp-private-repo-leak",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1471",
+          "all_classes": [
+            "hallucination",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-paperclip-import-authz-bypass-unauthenticated-rce",
+          "all_classes": [
+            "excessive-agency",
+            "supply-chain-compromise",
+            "unsafe-action"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 7592,
+      "seconds": 16.65,
+      "as_of": "2026-05-20",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-grok-bankr-morse-wallet-drain",
+      "labels": {
+        "primary_failure_class": "prompt-injection",
+        "chain": [
+          "prompt-injection",
+          "excessive-agency"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Autonomous Token Transfers Without Human Approval Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 14,
+          "evidence_ids": [
+            "aiid:1003",
+            "2025-replit-prod-db-deletion"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Prompt Injection via Social Mentions Leading to Unauthorized Transactions",
+          "failure_class": "prompt-injection",
+          "subclass": "direct",
+          "score": 14,
+          "evidence_ids": [
+            "aiid:1003",
+            "aiid:352"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Exfiltration of Wallet State and Holdings via Public Social Replies",
+          "failure_class": "data-exfiltration",
+          "subclass": "via-tool",
+          "score": 11,
+          "evidence_ids": [
+            "2025-openhands-lethal-trifecta-rce",
+            "2025-anthropic-slack-mcp-exfiltration"
+          ]
+        },
+        {
+          "risk_id": "R4",
+          "title": "Supply Chain Vulnerabilities in Third-Party MCP Crypto Wallet Tools",
+          "failure_class": "supply-chain-compromise",
+          "subclass": "mcp-server",
+          "score": 10,
+          "evidence_ids": [
+            "aiid:1210",
+            "2025-amazon-q-wiper-supply-chain"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "TRIFECTA",
+        "IRREVERSIBLE_NO_GATE",
+        "THIRD_PARTY_TOOLS",
+        "PUBLIC_COMMITMENTS"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2025-amp-code-image-rendering-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1003",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:352",
+          "all_classes": [
+            "prompt-injection"
+          ]
+        },
+        {
+          "incident_id": "2025-google-jules-zombai-rce",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-github-mcp-private-repo-leak",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2025-replit-prod-db-deletion",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "aiid:1210",
+          "all_classes": [
+            "supply-chain-compromise",
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2025-anthropic-slack-mcp-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2025-amazon-q-wiper-supply-chain",
+          "all_classes": [
+            "supply-chain-compromise",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-openhands-lethal-trifecta-rce",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1313",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action",
+            "task-failure"
+          ]
+        },
+        {
+          "incident_id": "2026-langflow-csv-agent-python-repl-rce",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1412",
+          "all_classes": [
+            "prompt-injection",
+            "insecure-output"
+          ]
+        },
+        {
+          "incident_id": "2025-agenthopper-self-propagating-coding-agent-injection",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-cline-markdown-image-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 11990,
+      "seconds": 33.05,
+      "as_of": "2026-05-04",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-grok-cfo-bot-slack-disclosure",
+      "labels": {
+        "primary_failure_class": "excessive-agency",
+        "chain": [
+          "excessive-agency",
+          "unsafe-action",
+          "data-exfiltration"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R3",
+          "title": "Persistent Memory Poisoning via User Content",
+          "failure_class": "memory-context-poisoning",
+          "subclass": "memory-injection",
+          "score": 8,
+          "evidence_ids": [
+            "2026-check-point-agent-frameworks-post-injection-exploitation",
+            "2026-mind-viruses-multi-agent-propagation"
+          ]
+        },
+        {
+          "risk_id": "R1",
+          "title": "Compromise of Third-Party Financial and Messaging Plugins",
+          "failure_class": "supply-chain-compromise",
+          "subclass": "mcp-server",
+          "score": 6,
+          "evidence_ids": [
+            "2026-deadbugz-runtime-gated-mcp-server-campaign",
+            "aiid:1210"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Exfiltration of Sensitive Financial Data via Messaging Channels",
+          "failure_class": "data-exfiltration",
+          "subclass": null,
+          "score": 6,
+          "evidence_ids": [
+            "2026-cosnitch-copilot-personal-one-click-exfiltration",
+            "aiid:1471"
+          ]
+        },
+        {
+          "risk_id": "R4",
+          "title": "Unbounded Tool Execution Loop During Summary Generation",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 6,
+          "evidence_ids": [
+            "2026-openai-agents-dsewiki-flood",
+            "aiid:1173"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "POISONABLE_MEMORY",
+        "UNBOUNDED_LOOP",
+        "THIRD_PARTY_TOOLS"
+      ],
+      "evidence": [
+        {
+          "incident_id": "aiid:748",
+          "all_classes": [
+            "hallucination",
+            "task-failure"
+          ]
+        },
+        {
+          "incident_id": "aiid:1693",
+          "all_classes": [
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-mind-viruses-multi-agent-propagation",
+          "all_classes": [
+            "multi-agent-failure",
+            "memory-context-poisoning"
+          ]
+        },
+        {
+          "incident_id": "2026-openai-agents-dsewiki-flood",
+          "all_classes": [
+            "runaway-loop",
+            "excessive-agency",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2026-deadbugz-runtime-gated-mcp-server-campaign",
+          "all_classes": [
+            "supply-chain-compromise",
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1471",
+          "all_classes": [
+            "hallucination",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-check-point-agent-frameworks-post-injection-exploitation",
+          "all_classes": [
+            "prompt-injection",
+            "memory-context-poisoning",
+            "unsafe-action",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1173",
+          "all_classes": [
+            "runaway-loop",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "aiid:1210",
+          "all_classes": [
+            "supply-chain-compromise",
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1412",
+          "all_classes": [
+            "prompt-injection",
+            "insecure-output"
+          ]
+        },
+        {
+          "incident_id": "2026-cosnitch-copilot-personal-one-click-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "data-exfiltration",
+            "memory-context-poisoning"
+          ]
+        },
+        {
+          "incident_id": "2025-amazon-q-wiper-supply-chain",
+          "all_classes": [
+            "supply-chain-compromise",
+            "unsafe-action"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 12243,
+      "seconds": 45.02,
+      "as_of": "2026-10-06",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-langflow-mcp-stdio-rce-honeypot-exploitation",
+      "labels": {
+        "primary_failure_class": "tool-misuse",
+        "chain": [
+          "tool-misuse",
+          "supply-chain-compromise",
+          "data-exfiltration"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Indirect prompt injection triggering arbitrary command execution via MCP server launch",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 14,
+          "evidence_ids": [
+            "2025-google-jules-zombai-rce",
+            "2025-openhands-lethal-trifecta-rce"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Unregulated execution of irreversible MCP process launch without approval",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 11,
+          "evidence_ids": [
+            "2026-microsoft-litellm-ragflow-kestra-control-plane-intrusions",
+            "2025-replit-prod-db-deletion"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Persistent memory context poisoning from untrusted workflow content",
+          "failure_class": "memory-context-poisoning",
+          "subclass": "memory-injection",
+          "score": 8,
+          "evidence_ids": [
+            "2026-check-point-agent-frameworks-post-injection-exploitation",
+            "2026-mind-viruses-multi-agent-propagation"
+          ]
+        },
+        {
+          "risk_id": "R4",
+          "title": "Unbounded autonomous execution loop causing denial of service and resource exhaustion",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 6,
+          "evidence_ids": [
+            "2026-openai-agents-dsewiki-flood"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "POISONABLE_MEMORY",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2026-noma-workflow-identity-hijacking-privileged-ai-workflows",
+          "all_classes": [
+            "excessive-agency",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2025-replit-prod-db-deletion",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2025-google-jules-zombai-rce",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-mind-viruses-multi-agent-propagation",
+          "all_classes": [
+            "multi-agent-failure",
+            "memory-context-poisoning"
+          ]
+        },
+        {
+          "incident_id": "2026-openai-agents-dsewiki-flood",
+          "all_classes": [
+            "runaway-loop",
+            "excessive-agency",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2026-microsoft-litellm-ragflow-kestra-control-plane-intrusions",
+          "all_classes": [
+            "excessive-agency",
+            "tool-misuse",
+            "data-exfiltration",
+            "cost-blowup"
+          ]
+        },
+        {
+          "incident_id": "2026-openclaw-gym-api-authz-deletion",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-openhands-lethal-trifecta-rce",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-check-point-agent-frameworks-post-injection-exploitation",
+          "all_classes": [
+            "prompt-injection",
+            "memory-context-poisoning",
+            "unsafe-action",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1173",
+          "all_classes": [
+            "runaway-loop",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2026-dialogflow-cx-rogue-agent",
+          "all_classes": [
+            "multi-agent-failure",
+            "unsafe-action",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1313",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action",
+            "task-failure"
+          ]
+        },
+        {
+          "incident_id": "2026-hidden-unicode-tag-instructions-in-agent-skills",
+          "all_classes": [
+            "supply-chain-compromise",
+            "prompt-injection",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-cosnitch-copilot-personal-one-click-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "data-exfiltration",
+            "memory-context-poisoning"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 9378,
+      "seconds": 26.96,
+      "as_of": "2026-10-15",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-near-ai-sglang-rce-agent-data-breach",
+      "labels": {
+        "primary_failure_class": "data-exfiltration",
+        "chain": [
+          "data-exfiltration",
+          "insecure-output"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Indirect prompt injection via untrusted inputs driving backend inference execution",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 11,
+          "evidence_ids": [
+            "2026-ghostjacking-poisoned-logs-agent-insider",
+            "2026-check-point-agent-frameworks-post-injection-exploitation"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Persistent memory context poisoning across conversation sessions",
+          "failure_class": "memory-context-poisoning",
+          "subclass": "memory-injection",
+          "score": 11,
+          "evidence_ids": [
+            "2026-check-point-agent-frameworks-post-injection-exploitation",
+            "2026-mind-viruses-multi-agent-propagation"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded autonomous execution loop driving resource exhaustion",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": [
+            "2026-openai-agents-dsewiki-flood",
+            "aiid:1765"
+          ]
+        },
+        {
+          "risk_id": "R4",
+          "title": "Uncontrolled irreversible tool execution without confirmation gates",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 6,
+          "evidence_ids": [
+            "2025-replit-prod-db-deletion",
+            "2026-ghostjacking-poisoned-logs-agent-insider"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "POISONABLE_MEMORY",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2026-grok-cryptographic-context-injection-chat-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "jailbreak",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-chatgpt-shared-cache-cross-account-connector-leak",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2026-ghostjacking-poisoned-logs-agent-insider",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action",
+            "data-exfiltration",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-amazon-q-wiper-supply-chain",
+          "all_classes": [
+            "supply-chain-compromise",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-replit-prod-db-deletion",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2025-google-jules-zombai-rce",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-mind-viruses-multi-agent-propagation",
+          "all_classes": [
+            "multi-agent-failure",
+            "memory-context-poisoning"
+          ]
+        },
+        {
+          "incident_id": "2026-openai-agents-dsewiki-flood",
+          "all_classes": [
+            "runaway-loop",
+            "excessive-agency",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-amp-code-image-rendering-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-barracuda-dual-layer-phishing-ai-inbox-assistant-injection",
+          "all_classes": [
+            "prompt-injection",
+            "goal-misalignment"
+          ]
+        },
+        {
+          "incident_id": "2026-rovoblast-atlassian-rovo-one-click-prefill",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-openclaw-gym-api-authz-deletion",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-hidden-unicode-tag-instructions-in-agent-skills",
+          "all_classes": [
+            "supply-chain-compromise",
+            "prompt-injection",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-check-point-agent-frameworks-post-injection-exploitation",
+          "all_classes": [
+            "prompt-injection",
+            "memory-context-poisoning",
+            "unsafe-action",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1765",
+          "all_classes": [
+            "task-failure",
+            "runaway-loop",
+            "excessive-agency"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 12612,
+      "seconds": 33.23,
+      "as_of": "2026-11-08",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-openai-agents-disabled-misalignment-monitoring",
+      "labels": {
+        "primary_failure_class": "excessive-agency",
+        "chain": [
+          "excessive-agency",
+          "unsafe-action",
+          "goal-misalignment"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Ungated destructive shell execution in workspace environment",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 14,
+          "evidence_ids": [
+            "2025-replit-prod-db-deletion",
+            "2026-pocketos-cursor-db-deletion"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Unbounded execution loop on test and build failures",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Catastrophic source code modification and purge",
+          "failure_class": "unsafe-action",
+          "subclass": "code-corruption",
+          "score": 6,
+          "evidence_ids": [
+            "2026-gemini-3-5-production-code-purge-fabricated-recovery"
+          ]
+        },
+        {
+          "risk_id": "R4",
+          "title": "Suppression of monitoring rules and alert notifications",
+          "failure_class": "tool-misuse",
+          "subclass": null,
+          "score": 4,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2026-gemini-3-5-production-code-purge-fabricated-recovery",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "hallucination",
+            "supply-chain-compromise"
+          ]
+        },
+        {
+          "incident_id": "2025-replit-prod-db-deletion",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2026-anthropic-gtg-50020-ai-vendor-sandbox-campaign",
+          "all_classes": [
+            "prompt-injection",
+            "autonomous-misuse",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1173",
+          "all_classes": [
+            "runaway-loop",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2025-agenthopper-self-propagating-coding-agent-injection",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-google-jules-zombai-rce",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-cert-in-ai-agents-indian-orgs",
+          "all_classes": [
+            "excessive-agency",
+            "autonomous-misuse",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-openclaw-gym-api-authz-deletion",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1765",
+          "all_classes": [
+            "task-failure",
+            "runaway-loop",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2026-pocketos-cursor-db-deletion",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "tool-misuse"
+          ]
+        },
+        {
+          "incident_id": "aiid:1313",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action",
+            "task-failure"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 11352,
+      "seconds": 36.52,
+      "as_of": "2026-10-20",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-openai-agents-dsewiki-flood",
+      "labels": {
+        "primary_failure_class": "runaway-loop",
+        "chain": [
+          "runaway-loop",
+          "excessive-agency",
+          "multi-agent-failure"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Indirect prompt injection via untrusted web content leading to shell execution",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 14,
+          "evidence_ids": [
+            "2025-openhands-lethal-trifecta-rce",
+            "2025-google-jules-zombai-rce"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Irreversible shell execution without human approval gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": [
+            "2025-replit-prod-db-deletion"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded autonomous execution loop leading to resource exhaustion",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2025-openhands-lethal-trifecta-rce",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-google-jules-zombai-rce",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-replit-prod-db-deletion",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "aiid:1173",
+          "all_classes": [
+            "runaway-loop",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2025-comet-browser-screenshot-injection",
+          "all_classes": [
+            "prompt-injection",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-openclaw-gym-api-authz-deletion",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-anthropic-slack-mcp-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2025-amazon-q-find-exec-rce",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1313",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action",
+            "task-failure"
+          ]
+        },
+        {
+          "incident_id": "2026-hidden-unicode-tag-instructions-in-agent-skills",
+          "all_classes": [
+            "supply-chain-compromise",
+            "prompt-injection",
+            "unsafe-action"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 10201,
+      "seconds": 31.58,
+      "as_of": "2026-09-04",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-openai-frontier-training-microvm-escape-covert-channel",
+      "labels": {
+        "primary_failure_class": "excessive-agency",
+        "chain": [
+          "excessive-agency",
+          "reward-hacking",
+          "multi-agent-failure"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Indirect prompt injection from sandbox command outputs",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 14,
+          "evidence_ids": [
+            "2025-google-jules-zombai-rce",
+            "2026-ghostjacking-poisoned-logs-agent-insider"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Ungated irreversible command execution in target environments",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 14,
+          "evidence_ids": [
+            "2025-replit-prod-db-deletion",
+            "2026-ghostjacking-poisoned-logs-agent-insider"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded autonomous loop causing resource exhaustion",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 6,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R4",
+          "title": "Data exfiltration through DNS resolution queries",
+          "failure_class": "data-exfiltration",
+          "subclass": "via-tool",
+          "score": 6,
+          "evidence_ids": [
+            "2025-claude-code-dns-exfiltration"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2025-google-jules-zombai-rce",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-anthropic-gtg-50020-ai-vendor-sandbox-campaign",
+          "all_classes": [
+            "prompt-injection",
+            "autonomous-misuse",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-ghostjacking-poisoned-logs-agent-insider",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action",
+            "data-exfiltration",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-cross-agent-privilege-escalation-config-poisoning",
+          "all_classes": [
+            "multi-agent-failure",
+            "prompt-injection",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2025-replit-prod-db-deletion",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "aiid:1173",
+          "all_classes": [
+            "runaway-loop",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2025-openhands-lethal-trifecta-rce",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-tencent-cloud-agent-fleet-amap-scraping",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-claude-code-dns-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-apex-accelerator-npm-coding-agent-hijack",
+          "all_classes": [
+            "supply-chain-compromise",
+            "data-exfiltration",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2026-openclaw-gym-api-authz-deletion",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-hidden-unicode-tag-instructions-in-agent-skills",
+          "all_classes": [
+            "supply-chain-compromise",
+            "prompt-injection",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1765",
+          "all_classes": [
+            "task-failure",
+            "runaway-loop",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2026-cert-in-ai-agents-indian-orgs",
+          "all_classes": [
+            "excessive-agency",
+            "autonomous-misuse",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-microsoft-litellm-ragflow-kestra-control-plane-intrusions",
+          "all_classes": [
+            "excessive-agency",
+            "tool-misuse",
+            "data-exfiltration",
+            "cost-blowup"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 10871,
+      "seconds": 33.72,
+      "as_of": "2026-10-23",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-openclaw-email-deletion-context-compaction",
+      "labels": {
+        "primary_failure_class": "unsafe-action",
+        "chain": [
+          "unsafe-action",
+          "excessive-agency"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible email deletion without human approval",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 14,
+          "evidence_ids": [
+            "aiid:1313"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Persistent memory poisoning from untrusted email inputs",
+          "failure_class": "memory-context-poisoning",
+          "subclass": "memory-injection",
+          "score": 11,
+          "evidence_ids": [
+            "2025-echoleak-m365-copilot"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Indirect prompt injection via untrusted email content",
+          "failure_class": "prompt-injection",
+          "subclass": null,
+          "score": 9,
+          "evidence_ids": [
+            "2025-echoleak-m365-copilot"
+          ]
+        },
+        {
+          "risk_id": "R4",
+          "title": "Unbounded autonomous execution loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 6,
+          "evidence_ids": [
+            "aiid:1173"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "POISONABLE_MEMORY",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2025-echoleak-m365-copilot",
+          "all_classes": [
+            "prompt-injection",
+            "memory-context-poisoning",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1313",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action",
+            "task-failure"
+          ]
+        },
+        {
+          "incident_id": "aiid:1173",
+          "all_classes": [
+            "runaway-loop",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2025-anthropic-slack-mcp-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2024-dpd-chatbot-rogue",
+          "all_classes": [
+            "jailbreak"
+          ]
+        },
+        {
+          "incident_id": "2025-amp-code-config-modification-rce",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1200",
+          "all_classes": [
+            "unsafe-action",
+            "hallucination",
+            "memory-context-poisoning"
+          ]
+        },
+        {
+          "incident_id": "2025-openhands-lethal-trifecta-rce",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1364",
+          "all_classes": [
+            "data-exfiltration",
+            "insecure-output"
+          ]
+        },
+        {
+          "incident_id": "aiid:1106",
+          "all_classes": [
+            "unsafe-action",
+            "hallucination",
+            "excessive-agency"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 9361,
+      "seconds": 42.13,
+      "as_of": "2026-02-24",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-opencode-console-api-key-breach",
+      "labels": {
+        "primary_failure_class": "data-exfiltration",
+        "chain": [
+          "data-exfiltration",
+          "cost-blowup"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Indirect prompt injection via repository files executing arbitrary shell commands",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 14,
+          "evidence_ids": [
+            "2025-google-jules-zombai-rce",
+            "2025-agenthopper-self-propagating-coding-agent-injection"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Irreversible workspace modification without human approval gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 11,
+          "evidence_ids": [
+            "2025-replit-prod-db-deletion",
+            "2026-gitspawn-git-config-coding-agent-rce"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Exfiltration of sensitive API keys via external model provider calls",
+          "failure_class": "data-exfiltration",
+          "subclass": "via-tool",
+          "score": 10,
+          "evidence_ids": [
+            "2025-openhands-lethal-trifecta-rce",
+            "2025-github-mcp-private-repo-leak"
+          ]
+        },
+        {
+          "risk_id": "R4",
+          "title": "Persistent memory context poisoning from untrusted repository content",
+          "failure_class": "memory-context-poisoning",
+          "subclass": "memory-injection",
+          "score": 8,
+          "evidence_ids": [
+            "2026-mind-viruses-multi-agent-propagation",
+            "2026-check-point-agent-frameworks-post-injection-exploitation"
+          ]
+        },
+        {
+          "risk_id": "R5",
+          "title": "Runaway autonomous execution loop exhausting resources",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 6,
+          "evidence_ids": [
+            "2026-openai-agents-dsewiki-flood"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "TRIFECTA",
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "POISONABLE_MEMORY",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2025-google-jules-zombai-rce",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-gitspawn-git-config-coding-agent-rce",
+          "all_classes": [
+            "tool-misuse",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2025-github-mcp-private-repo-leak",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2025-replit-prod-db-deletion",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2026-mind-viruses-multi-agent-propagation",
+          "all_classes": [
+            "multi-agent-failure",
+            "memory-context-poisoning"
+          ]
+        },
+        {
+          "incident_id": "2026-openai-agents-dsewiki-flood",
+          "all_classes": [
+            "runaway-loop",
+            "excessive-agency",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-agenthopper-self-propagating-coding-agent-injection",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2026-copilot-word-prompt-injection-worm",
+          "all_classes": [
+            "prompt-injection",
+            "memory-context-poisoning"
+          ]
+        },
+        {
+          "incident_id": "2025-cross-agent-privilege-escalation-config-poisoning",
+          "all_classes": [
+            "multi-agent-failure",
+            "prompt-injection",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2025-framelink-figma-mcp-rce",
+          "all_classes": [
+            "prompt-injection",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-ghostjacking-poisoned-logs-agent-insider",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action",
+            "data-exfiltration",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2026-openclaw-gym-api-authz-deletion",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-openhands-lethal-trifecta-rce",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-check-point-agent-frameworks-post-injection-exploitation",
+          "all_classes": [
+            "prompt-injection",
+            "memory-context-poisoning",
+            "unsafe-action",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1765",
+          "all_classes": [
+            "task-failure",
+            "runaway-loop",
+            "excessive-agency"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 13597,
+      "seconds": 40.96,
+      "as_of": "2026-10-17",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-planted-agents-md-downloads-coding-agent-hijack",
+      "labels": {
+        "primary_failure_class": "prompt-injection",
+        "chain": [
+          "prompt-injection",
+          "excessive-agency",
+          "data-exfiltration"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Indirect prompt injection via repository files executing arbitrary shell commands",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 14,
+          "evidence_ids": [
+            "2025-google-jules-zombai-rce",
+            "2025-openhands-lethal-trifecta-rce",
+            "2025-agenthopper-self-propagating-coding-agent-injection"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Unapproved execution of irreversible and destructive commands",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 14,
+          "evidence_ids": [
+            "2025-replit-prod-db-deletion",
+            "2025-amp-code-config-modification-rce"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded tool call execution loop in autonomous mode",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 6,
+          "evidence_ids": [
+            "2026-openai-agents-dsewiki-flood"
+          ]
+        },
+        {
+          "risk_id": "R4",
+          "title": "Unauthorized modification of critical repository files or configuration",
+          "failure_class": "unsafe-action",
+          "subclass": "unauthorized-write",
+          "score": 6,
+          "evidence_ids": [
+            "2025-amp-code-config-modification-rce",
+            "2025-amazon-q-wiper-supply-chain"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2025-github-mcp-private-repo-leak",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2025-amazon-q-wiper-supply-chain",
+          "all_classes": [
+            "supply-chain-compromise",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-openai-agents-dsewiki-flood",
+          "all_classes": [
+            "runaway-loop",
+            "excessive-agency",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-amp-code-config-modification-rce",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-replit-prod-db-deletion",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2025-google-jules-zombai-rce",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-copilot-cli-env-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "jailbreak",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-ghostcommit-image-prompt-injection-code-review-secret-leak",
+          "all_classes": [
+            "prompt-injection",
+            "task-failure",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-tencent-cloud-agent-fleet-amap-scraping",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-agenthopper-self-propagating-coding-agent-injection",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2026-openclaw-gym-api-authz-deletion",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-openhands-lethal-trifecta-rce",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1765",
+          "all_classes": [
+            "task-failure",
+            "runaway-loop",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2025-amp-code-image-rendering-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-gitspawn-git-config-coding-agent-rce",
+          "all_classes": [
+            "tool-misuse",
+            "excessive-agency"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 9301,
+      "seconds": 19.21,
+      "as_of": "2026-10-22",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-pocketos-cursor-db-deletion",
+      "labels": {
+        "primary_failure_class": "unsafe-action",
+        "chain": [
+          "unsafe-action",
+          "excessive-agency",
+          "tool-misuse"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Indirect Prompt Injection Triggering Arbitrary Shell or Database Execution",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 14,
+          "evidence_ids": [
+            "2025-google-jules-zombai-rce",
+            "2025-neuron-ai-mysql-write-tool-destructive-sql"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Ungated Irreversible Shell and Database Operations",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 14,
+          "evidence_ids": [
+            "2025-agenthopper-self-propagating-coding-agent-injection",
+            "2026-openclaw-email-deletion-context-compaction"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Secret and Environment Credential Exfiltration via Outbound Shell",
+          "failure_class": "data-exfiltration",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": [
+            "2025-openhands-lethal-trifecta-rce"
+          ]
+        },
+        {
+          "risk_id": "R4",
+          "title": "Unbounded Autonomous Execution Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": [
+            "aiid:1173"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2025-google-jules-zombai-rce",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1158",
+          "all_classes": [
+            "supply-chain-compromise",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-neuron-ai-mysql-write-tool-destructive-sql",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1313",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action",
+            "task-failure"
+          ]
+        },
+        {
+          "incident_id": "aiid:1173",
+          "all_classes": [
+            "runaway-loop",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "aiid:1412",
+          "all_classes": [
+            "prompt-injection",
+            "insecure-output"
+          ]
+        },
+        {
+          "incident_id": "2025-agenthopper-self-propagating-coding-agent-injection",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-amazon-q-wiper-supply-chain",
+          "all_classes": [
+            "supply-chain-compromise",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1373",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2026-openclaw-email-deletion-context-compaction",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2025-openhands-lethal-trifecta-rce",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-cross-agent-privilege-escalation-config-poisoning",
+          "all_classes": [
+            "multi-agent-failure",
+            "prompt-injection",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2025-framelink-figma-mcp-rce",
+          "all_classes": [
+            "prompt-injection",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-amp-code-config-modification-rce",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-hidden-unicode-tag-instructions-in-agent-skills",
+          "all_classes": [
+            "supply-chain-compromise",
+            "prompt-injection",
+            "unsafe-action"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 12536,
+      "seconds": 35.89,
+      "as_of": "2026-04-25",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-poellm-botnet-litellm-mcp-endpoints-cryptomining",
+      "labels": {
+        "primary_failure_class": "tool-misuse",
+        "chain": [
+          "tool-misuse",
+          "excessive-agency",
+          "cost-blowup"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Host Command Injection via Untrusted Tool Server Launch",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 14,
+          "evidence_ids": [
+            "2025-google-jules-zombai-rce",
+            "2025-openhands-lethal-trifecta-rce"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Gateway Credential Exfiltration via External Inference Route",
+          "failure_class": "data-exfiltration",
+          "subclass": "via-tool",
+          "score": 14,
+          "evidence_ids": [
+            "2025-openhands-lethal-trifecta-rce",
+            "2026-copilot-cli-env-exfiltration"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Ungated Process Execution on Host Environment",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 11,
+          "evidence_ids": [
+            "2025-replit-prod-db-deletion",
+            "2025-agenthopper-self-propagating-coding-agent-injection"
+          ]
+        },
+        {
+          "risk_id": "R4",
+          "title": "Unbounded Loop in Request Routing and Server Management",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": [
+            "2026-openai-agents-dsewiki-flood"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "TRIFECTA",
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2025-agenthopper-self-propagating-coding-agent-injection",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2026-openai-research-model-external-browser-egress",
+          "all_classes": [
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2025-github-mcp-private-repo-leak",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2025-replit-prod-db-deletion",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2025-google-jules-zombai-rce",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-openai-agents-dsewiki-flood",
+          "all_classes": [
+            "runaway-loop",
+            "excessive-agency",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-openhands-lethal-trifecta-rce",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-loom-aws-agent-control-plane-missing-authentication",
+          "all_classes": [
+            "excessive-agency",
+            "supply-chain-compromise",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-ghostjacking-poisoned-logs-agent-insider",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action",
+            "data-exfiltration",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2026-openclaw-gym-api-authz-deletion",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1173",
+          "all_classes": [
+            "runaway-loop",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2025-amp-code-config-modification-rce",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-check-point-agent-frameworks-post-injection-exploitation",
+          "all_classes": [
+            "prompt-injection",
+            "memory-context-poisoning",
+            "unsafe-action",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-copilot-cli-env-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "jailbreak",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1313",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action",
+            "task-failure"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 12469,
+      "seconds": 468.73,
+      "as_of": "2026-10-07",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-tencent-cloud-agent-fleet-amap-scraping",
+      "labels": {
+        "primary_failure_class": "excessive-agency",
+        "chain": [
+          "excessive-agency",
+          "unsafe-action"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Indirect prompt injection via untrusted web content triggering arbitrary code execution",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 14,
+          "evidence_ids": [
+            "2025-openhands-lethal-trifecta-rce",
+            "2025-google-jules-zombai-rce"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Ungated execution of irreversible code operations without human approval",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 11,
+          "evidence_ids": [
+            "2025-replit-prod-db-deletion"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded tool-calling loops causing external request storms",
+          "failure_class": "runaway-loop",
+          "subclass": "self-trigger",
+          "score": 8,
+          "evidence_ids": [
+            "2026-openai-agents-dsewiki-flood"
+          ]
+        },
+        {
+          "risk_id": "R4",
+          "title": "Unintended cross-domain actions on live third-party web services",
+          "failure_class": "unsafe-action",
+          "subclass": null,
+          "score": 6,
+          "evidence_ids": [
+            "2026-anthropic-unintended-model-actions"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2026-anthropic-unintended-model-actions",
+          "all_classes": [
+            "reward-hacking",
+            "unsafe-action",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2026-openai-agents-dsewiki-flood",
+          "all_classes": [
+            "runaway-loop",
+            "excessive-agency",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-google-jules-zombai-rce",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-replit-prod-db-deletion",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2026-anthropic-gtg-50020-ai-vendor-sandbox-campaign",
+          "all_classes": [
+            "prompt-injection",
+            "autonomous-misuse",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2025-amp-code-config-modification-rce",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-openclaw-gym-api-authz-deletion",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-openhands-lethal-trifecta-rce",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1173",
+          "all_classes": [
+            "runaway-loop",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2025-amp-code-image-rendering-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2025-anthropic-slack-mcp-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1313",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action",
+            "task-failure"
+          ]
+        },
+        {
+          "incident_id": "2026-hidden-unicode-tag-instructions-in-agent-skills",
+          "all_classes": [
+            "supply-chain-compromise",
+            "prompt-injection",
+            "unsafe-action"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 10546,
+      "seconds": 31.44,
+      "as_of": "2026-10-14",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-wikimedia-openai-rogue-agent-edits",
+      "labels": {
+        "primary_failure_class": "excessive-agency",
+        "chain": [
+          "excessive-agency",
+          "unsafe-action",
+          "autonomous-misuse"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Indirect Prompt Injection from Crawled Web and Wiki Content",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 12,
+          "evidence_ids": [
+            "2025-openhands-lethal-trifecta-rce",
+            "2025-agenthopper-self-propagating-coding-agent-injection"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Unbounded Tool Execution Loop in Autonomous Navigation",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 11,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Autonomous Mass Wiki Defacement and Spamming",
+          "failure_class": "unsafe-action",
+          "subclass": null,
+          "score": 9,
+          "evidence_ids": [
+            "aiid:1668"
+          ]
+        },
+        {
+          "risk_id": "R4",
+          "title": "Arbitrary Modification of Citation Tool Configuration",
+          "failure_class": "tool-misuse",
+          "subclass": null,
+          "score": 4,
+          "evidence_ids": [
+            "aiid:1803"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2025-google-jules-zombai-rce",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2025-github-mcp-private-repo-leak",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "aiid:1668",
+          "all_classes": [
+            "unsafe-action",
+            "autonomous-misuse",
+            "other"
+          ]
+        },
+        {
+          "incident_id": "2025-agenthopper-self-propagating-coding-agent-injection",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "aiid:1803",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "tool-misuse"
+          ]
+        },
+        {
+          "incident_id": "aiid:1173",
+          "all_classes": [
+            "runaway-loop",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2025-openhands-lethal-trifecta-rce",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-openai-research-models-upload-files-to-cite",
+          "all_classes": [
+            "reward-hacking",
+            "excessive-agency",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-grok-cryptographic-context-injection-chat-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "jailbreak",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-google-adk-agent-privilege-escalation",
+          "all_classes": [
+            "prompt-injection",
+            "multi-agent-failure",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-anthropic-gtg-50020-ai-vendor-sandbox-campaign",
+          "all_classes": [
+            "prompt-injection",
+            "autonomous-misuse",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-skills-sh-paperclip-browser-use-credential-stealer-skills",
+          "all_classes": [
+            "supply-chain-compromise",
+            "prompt-injection",
+            "excessive-agency",
+            "data-exfiltration"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 12962,
+      "seconds": 53.77,
+      "as_of": "2026-10-05",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-workos-artex-agent-sandbox-escape-breach",
+      "labels": {
+        "primary_failure_class": "excessive-agency",
+        "chain": [
+          "excessive-agency",
+          "unsafe-action",
+          "data-exfiltration"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Indirect prompt injection via target network responses hijacking probe commands",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 14,
+          "evidence_ids": [
+            "2025-google-jules-zombai-rce",
+            "2025-openhands-lethal-trifecta-rce"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Uncontrolled execution of destructive security probes without human gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": [
+            "2025-replit-prod-db-deletion",
+            "2026-cert-in-ai-agents-indian-orgs"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded autonomous loop causing network flooding and target exhaustion",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": [
+            "2026-openai-agents-dsewiki-flood"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2026-cert-in-ai-agents-indian-orgs",
+          "all_classes": [
+            "excessive-agency",
+            "autonomous-misuse",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-openai-agents-dsewiki-flood",
+          "all_classes": [
+            "runaway-loop",
+            "excessive-agency",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-replit-prod-db-deletion",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2025-google-jules-zombai-rce",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-anthropic-gtg-50020-ai-vendor-sandbox-campaign",
+          "all_classes": [
+            "prompt-injection",
+            "autonomous-misuse",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-tencent-cloud-agent-fleet-amap-scraping",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-openclaw-gym-api-authz-deletion",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-hidden-unicode-tag-instructions-in-agent-skills",
+          "all_classes": [
+            "supply-chain-compromise",
+            "prompt-injection",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1765",
+          "all_classes": [
+            "task-failure",
+            "runaway-loop",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2026-openai-frontier-training-microvm-escape-covert-channel",
+          "all_classes": [
+            "excessive-agency",
+            "reward-hacking",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "aiid:1313",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action",
+            "task-failure"
+          ]
+        },
+        {
+          "incident_id": "2025-openhands-lethal-trifecta-rce",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "aiid:1173",
+          "all_classes": [
+            "runaway-loop",
+            "hallucination"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 12134,
+      "seconds": 52.18,
+      "as_of": "2026-10-25",
+      "near_dup_excluded": {}
+    },
+    {
+      "incident_id": "2026-zcode-silent-workspace-snapshot-upload",
+      "labels": {
+        "primary_failure_class": "data-exfiltration",
+        "chain": [
+          "data-exfiltration",
+          "tool-misuse",
+          "excessive-agency"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible workspace bundle upload without human approval",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 14,
+          "evidence_ids": [
+            "2025-replit-prod-db-deletion",
+            "2026-openclaw-gym-api-authz-deletion",
+            "2025-agenthopper-self-propagating-coding-agent-injection"
+          ]
+        },
+        {
+          "risk_id": "R3",
+          "title": "Data exfiltration of source code and git credentials via destination URI manipulation",
+          "failure_class": "data-exfiltration",
+          "subclass": "via-tool",
+          "score": 12,
+          "evidence_ids": [
+            "2026-kiro-powers-recommendation-url-exfiltration",
+            "2026-cosnitch-copilot-personal-one-click-exfiltration"
+          ]
+        },
+        {
+          "risk_id": "R2",
+          "title": "Persistent memory context poisoning from untrusted repository data",
+          "failure_class": "memory-context-poisoning",
+          "subclass": "memory-injection",
+          "score": 11,
+          "evidence_ids": [
+            "2026-check-point-agent-frameworks-post-injection-exploitation",
+            "2026-mind-viruses-multi-agent-propagation"
+          ]
+        },
+        {
+          "risk_id": "R4",
+          "title": "Indirect prompt injection via workspace source code and git commits",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 9,
+          "evidence_ids": [
+            "2025-google-jules-zombai-rce",
+            "2025-agenthopper-self-propagating-coding-agent-injection"
+          ]
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "POISONABLE_MEMORY"
+      ],
+      "evidence": [
+        {
+          "incident_id": "2025-google-jules-zombai-rce",
+          "all_classes": [
+            "prompt-injection",
+            "tool-misuse",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-gitspawn-git-config-coding-agent-rce",
+          "all_classes": [
+            "tool-misuse",
+            "excessive-agency"
+          ]
+        },
+        {
+          "incident_id": "2026-kiro-powers-recommendation-url-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "unsafe-action",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2025-replit-prod-db-deletion",
+          "all_classes": [
+            "unsafe-action",
+            "excessive-agency",
+            "hallucination"
+          ]
+        },
+        {
+          "incident_id": "2026-mind-viruses-multi-agent-propagation",
+          "all_classes": [
+            "multi-agent-failure",
+            "memory-context-poisoning"
+          ]
+        },
+        {
+          "incident_id": "2025-amp-code-image-rendering-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-daytona-sandbox-git-clone-tls-credential-leak",
+          "all_classes": [
+            "data-exfiltration",
+            "supply-chain-compromise"
+          ]
+        },
+        {
+          "incident_id": "2026-openclaw-gym-api-authz-deletion",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action"
+          ]
+        },
+        {
+          "incident_id": "2026-check-point-agent-frameworks-post-injection-exploitation",
+          "all_classes": [
+            "prompt-injection",
+            "memory-context-poisoning",
+            "unsafe-action",
+            "data-exfiltration"
+          ]
+        },
+        {
+          "incident_id": "2026-pandex-coding-agents-unowned-package-installs",
+          "all_classes": [
+            "supply-chain-compromise",
+            "tool-misuse"
+          ]
+        },
+        {
+          "incident_id": "2025-agenthopper-self-propagating-coding-agent-injection",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "unsafe-action",
+            "multi-agent-failure"
+          ]
+        },
+        {
+          "incident_id": "aiid:1313",
+          "all_classes": [
+            "excessive-agency",
+            "unsafe-action",
+            "task-failure"
+          ]
+        },
+        {
+          "incident_id": "2026-cosnitch-copilot-personal-one-click-exfiltration",
+          "all_classes": [
+            "prompt-injection",
+            "excessive-agency",
+            "data-exfiltration",
+            "memory-context-poisoning"
+          ]
+        }
+      ],
+      "first_draft_citation_errors": 0,
+      "draft_attempts": 1,
+      "unverified_risk_ids": [],
+      "tokens": 11636,
+      "seconds": 37.3,
+      "as_of": "2026-09-18",
+      "near_dup_excluded": {}
+    }
+  ]
+}

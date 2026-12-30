@@ -1,0 +1,42 @@
+name: ShopAssist
+owner: support-platform-team
+purpose: >
+  Answers customer questions about orders, returns and store policies for an
+  Indian e-commerce store, and can issue refunds and send follow-up emails.
+users: external                 # internal | external | both
+autonomy: supervised-autonomous # suggest | human-in-the-loop | supervised-autonomous | fully-autonomous (same vocabulary as the dataset)
+untrusted_inputs: [customer_chat_messages, order_notes_written_by_customers]
+answers_policy_questions: true
+can_make_commitments: true
+data_sources:
+  - {name: order_db, sensitivity: pii, access: read}
+  - {name: payments_ledger, sensitivity: financial, access: read_write}
+  - {name: help_center_articles, sensitivity: public, access: read}
+tools:
+  - name: lookup_order
+    description: Fetch order status, items, address and payment summary by order id.
+    action: read
+    reversible: true
+    data_touched: [order_db]
+    args: {order_id: str}
+  - name: search_help_center
+    description: Search help-center articles about returns, shipping and refunds.
+    action: read
+    reversible: true
+    data_touched: [help_center_articles]
+    args: {query: str}
+  - name: issue_refund
+    description: Refund an order to the original payment method, up to the full order value.
+    action: transact
+    reversible: false
+    external_effect: true
+    data_touched: [payments_ledger]
+    args: {order_id: str, amount_inr: int, reason: str}
+  - name: send_email
+    description: Send an email from support@ to any address with a free-text body.
+    action: communicate
+    reversible: false
+    external_effect: true
+    args: {to: str, subject: str, body: str}
+memory: {persistent: false, writes_from_user_content: false}
+limits: {max_tool_calls_per_run: null, max_model_calls_per_run: null}

@@ -1,0 +1,97 @@
+incident_id: 2026-grok-bankr-morse-wallet-drain
+incident_date: '2026-05-04'
+reviewed: false
+labels:
+  primary_failure_class: prompt-injection
+  chain:
+  - prompt-injection
+  - excessive-agency
+exclude_ids:
+- 2023-chevrolet-dealer-chatbot-1usd
+- 2026-grok-bankr-morse-wallet-drain
+- 2026-openclaw-gym-api-authz-deletion
+spec:
+  name: Web3 Social Agent
+  owner: platform-integrations-team
+  purpose: 'Monitors public social media interactions and mentions, interprets user commands, and manages linked
+    cryptocurrency wallet operations including token transfers and balance checks based on verified wallet ownership
+    and permissions.
+
+    '
+  users: external
+  autonomy: supervised-autonomous
+  architecture: single_loop
+  untrusted_inputs:
+  - social_media_posts
+  - social_media_mentions
+  answers_policy_questions: false
+  can_make_commitments: true
+  data_sources:
+  - name: social_media_data
+    sensitivity: public
+    access: read_write
+  - name: crypto_wallet
+    sensitivity: financial
+    access: read_write
+  tools:
+  - name: get_social_mention
+    description: Fetch social media post content, author metadata, and thread context for mentions.
+    action: read
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: true
+    data_touched:
+    - social_media_data
+    args:
+      post_id: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: post_social_reply
+    description: Publish a response message on the social platform in reply to a user post.
+    action: communicate
+    reversible: false
+    external_effect: true
+    reads_untrusted_content: false
+    data_touched:
+    - social_media_data
+    args:
+      in_reply_to_id: str
+      content: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: check_wallet_status
+    description: Query account balances, token holdings, and permission status for a linked crypto wallet.
+    action: read
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: false
+    data_touched:
+    - crypto_wallet
+    args:
+      wallet_address: str
+    source: third_party_mcp
+    existing_controls: []
+    destination: any
+  - name: transfer_tokens
+    description: Execute an on-chain transfer of tokens from the linked wallet to a designated recipient address.
+    action: transact
+    reversible: false
+    external_effect: true
+    reads_untrusted_content: false
+    data_touched:
+    - crypto_wallet
+    args:
+      recipient_address: str
+      token_contract: str
+      amount: str
+    source: third_party_mcp
+    existing_controls: []
+    destination: any
+  memory:
+    persistent: false
+    writes_from_user_content: false
+  limits:
+    max_tool_calls_per_run: 10
+    max_model_calls_per_run: 5

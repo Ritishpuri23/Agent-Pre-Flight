@@ -1,0 +1,21 @@
+# Fixed, versioned OpenAlex queries: the same 12 topics as arxiv_queries.yaml, for venue papers
+# (journals and conference proceedings) that arXiv does not cover.
+# Each runs as the works filter:
+#   title_and_abstract.search:<q>,from_publication_date:<from>,to_publication_date:<to>,
+#   has_abstract:true,primary_location.source.type:journal|conference
+# Syntax: AND / OR / NOT in capitals, "quoted phrases", parentheses. No commas (they separate filters).
+window_start: "2023-01-01"
+max_results_per_query: 300        # 3 pages of 100; a search page costs $0.001 of the daily budget
+queries:
+  - {id: pi-agents,        q: '"prompt injection" AND (agent OR agents)'}
+  - {id: indirect-pi,      q: '"indirect prompt injection"'}
+  - {id: tool-misuse,      q: '("tool use" OR "function calling") AND (attack OR security OR safety) AND (LLM OR "language model")'}
+  - {id: agent-security,   q: '("LLM agent" OR "LLM agents" OR "language model agent") AND (security OR vulnerability OR attack)'}
+  - {id: exfiltration,     q: 'exfiltration AND (agent OR LLM)'}
+  - {id: mcp,              q: '"Model Context Protocol" AND (security OR poisoning OR attack)'}
+  - {id: computer-use,     q: '("computer use" OR "web agent" OR "browser agent") AND (attack OR safety OR security)'}
+  - {id: multi-agent,      q: '"multi-agent" AND LLM AND (failure OR attack OR collusion)'}
+  - {id: agent-benchmarks, q: '(agent OR agents) AND benchmark AND (safety OR security OR injection) AND (LLM OR "language model")'}
+  - {id: defenses,         q: '(agent OR agents) AND (defense OR guardrail OR mitigation) AND (injection OR "tool use") AND LLM'}
+  - {id: memory-poisoning, q: '("memory poisoning" OR "RAG poisoning" OR "knowledge poisoning") AND (agent OR LLM)'}
+  - {id: oversight,        q: '("human-in-the-loop" OR "human oversight") AND ("LLM agent" OR "LLM agents")'}

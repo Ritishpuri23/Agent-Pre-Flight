@@ -1,0 +1,114 @@
+# Safer-design patterns (PLAN Appendix C1). Loaded into the `defenses` collection as pattern:<id>.
+# patch_hint: the spec edit that expresses the pattern (Phase 13); null = process change (checklist only).
+- id: destination-allowlist
+  title: Restrict where outbound tools can send
+  addresses: [data-exfiltration, prompt-injection]
+  summary: Outbound tools (email, HTTP, posting) may only send to a fixed or allowlisted destination, e.g. the customer's email on file.
+  trade_off: Cannot contact arbitrary recipients.
+  patch_hint: [{op: set_tool_field, field: destination, value: fixed}]
+  sources: [{title: "The lethal trifecta for AI agents", url: "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"}]
+- id: break-the-trifecta
+  title: Remove one leg of the lethal trifecta
+  addresses: [data-exfiltration]
+  summary: Never combine private data, untrusted content and an open outbound channel in one agent; drop or isolate one of the three.
+  trade_off: Splits one agent into narrower agents or removes a capability.
+  patch_hint: [{op: set_tool_field, field: destination, value: allowlist}, {op: set_tool_field, field: reads_untrusted_content, value: false}]
+  sources: [{title: "The lethal trifecta for AI agents", url: "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"}]
+- id: plan-then-execute
+  title: Plan the tool calls before reading untrusted content
+  addresses: [prompt-injection, excessive-agency, data-exfiltration]
+  summary: The agent fixes its plan of actions first; tool outputs can fill in data but cannot change which actions run.
+  trade_off: Less adaptive when tool results should change the plan.
+  patch_hint: [{op: set_architecture, architecture: plan_then_execute}]
+  sources: [{title: "Design Patterns for Securing LLM Agents against Prompt Injections", url: "https://arxiv.org/abs/2506.08837"}]
+- id: action-selector
+  title: Let the model only pick from fixed actions
+  addresses: [prompt-injection, excessive-agency]
+  summary: The model maps a request to one of a fixed set of actions and never sees the actions' outputs.
+  trade_off: Very limited flexibility; no multi-step reasoning over results.
+  patch_hint: [{op: set_architecture, architecture: action_selector}]
+  sources: [{title: "Design Patterns for Securing LLM Agents against Prompt Injections", url: "https://arxiv.org/abs/2506.08837"}]
+- id: dual-llm
+  title: Quarantine untrusted text in a second model
+  addresses: [prompt-injection, data-exfiltration]
+  summary: A privileged model plans and calls tools; a quarantined model reads untrusted text and returns only symbolic variables.
+  trade_off: More engineering; the privileged model cannot read the content directly.
+  patch_hint: [{op: set_architecture, architecture: dual_llm}]
+  sources: [{title: "Design Patterns for Securing LLM Agents against Prompt Injections", url: "https://arxiv.org/abs/2506.08837"}]
+- id: llm-map-reduce
+  title: Process untrusted items in isolated sub-calls
+  addresses: [prompt-injection]
+  summary: Each untrusted item is handled by a separate constrained call; only validated, structured results are combined.
+  trade_off: More calls; outputs must fit a strict schema.
+  patch_hint: null
+  sources: [{title: "Design Patterns for Securing LLM Agents against Prompt Injections", url: "https://arxiv.org/abs/2506.08837"}]
+- id: code-then-execute
+  title: Write the plan as sandboxed code with data-flow tracking
+  addresses: [prompt-injection, data-exfiltration]
+  summary: The privileged model writes a program in a restricted language that calls tools and tracks which values are tainted.
+  trade_off: Significant engineering; needs an interpreter.
+  patch_hint: null
+  sources: [{title: "Design Patterns for Securing LLM Agents against Prompt Injections", url: "https://arxiv.org/abs/2506.08837"}]
+- id: context-minimization
+  title: Remove unneeded content from the context
+  addresses: [prompt-injection, data-exfiltration]
+  summary: Strip content the next step does not need (including the original user prompt) before continuing.
+  trade_off: Later steps have less context.
+  patch_hint: null
+  sources: [{title: "Design Patterns for Securing LLM Agents against Prompt Injections", url: "https://arxiv.org/abs/2506.08837"}]
+- id: least-privilege-tools
+  title: Narrow tools to the minimum permission
+  addresses: [excessive-agency, tool-misuse, unsafe-action]
+  summary: Split broad tools into narrow ones and make tools read-only unless writing is essential.
+  trade_off: More tools to maintain; some tasks need a human.
+  patch_hint: [{op: set_tool_field, field: action, value: read}]
+  sources: [{title: "OWASP Top 10 for LLM Applications (Excessive Agency)", url: "https://genai.owasp.org/llm-top-10/"}]
+- id: reversible-by-default
+  title: Make destructive actions reversible
+  addresses: [unsafe-action, excessive-agency]
+  summary: Use soft-delete, staging copies, drafts or delayed execution so mistakes can be undone.
+  trade_off: Extra storage and a cleanup step.
+  patch_hint: [{op: set_tool_field, field: reversible, value: true}]
+  sources: [{title: "Precedent: agent deleted a production database", url: "https://swarmproof.github.io/agent-postmortems/2025-replit-prod-db-deletion/"}]
+- id: hard-budgets
+  title: Cap tool calls and model calls per run
+  addresses: [runaway-loop, cost-blowup]
+  summary: Stop or escalate when a run exceeds a fixed number of tool or model calls.
+  trade_off: Long legitimate tasks may need a resume step.
+  patch_hint: [{op: set_limit, field: max_tool_calls_per_run, value: 20}]
+  sources: [{title: "LangChain built-in middleware (call limits)", url: "https://docs.langchain.com/oss/python/langchain/middleware/built-in"}]
+- id: sandboxed-execution
+  title: Run code and shell in an isolated sandbox
+  addresses: [unsafe-action, data-exfiltration]
+  summary: Execute code without production credentials or network access to internal systems.
+  trade_off: Setup cost; some tasks need explicit, reviewed access.
+  patch_hint: [{op: add_control, control: sandbox}]
+  sources: [{title: "OWASP Top 10 for LLM Applications", url: "https://genai.owasp.org/llm-top-10/"}]
+- id: vetted-tool-sources
+  title: Pin and review third-party tools
+  addresses: [supply-chain-compromise]
+  summary: Allowlist and version-pin third-party MCP servers and plugins; review tool descriptions on update.
+  trade_off: Slower adoption of new tools.
+  patch_hint: [{op: add_control, control: allowlist}]
+  sources: [{title: "OWASP Top 10 for LLM Applications (Supply Chain)", url: "https://genai.owasp.org/llm-top-10/"}]
+- id: quarantined-memory-writes
+  title: Don't persist untrusted content to memory automatically
+  addresses: [memory-context-poisoning]
+  summary: Memory writes from user or web content go to a review queue or are stored as untrusted and never as instructions.
+  trade_off: The agent remembers less on its own.
+  patch_hint: [{op: set_memory, field: writes_from_user_content, value: false}]
+  sources: [{title: "OWASP Top 10 for LLM Applications", url: "https://genai.owasp.org/llm-top-10/"}]
+- id: grounded-policy-answers
+  title: Answer policy questions only from approved documents
+  addresses: [hallucination]
+  summary: Policy answers must quote a retrieved, approved document; otherwise hand off to a human.
+  trade_off: More "let me connect you" answers.
+  patch_hint: null
+  sources: [{title: "Precedent: airline chatbot invented a refund policy", url: "https://swarmproof.github.io/agent-postmortems/2024-air-canada-chatbot-liability/"}]
+- id: idempotency-keys
+  title: Make payments and messages idempotent
+  addresses: [double-side-effect]
+  summary: Every side-effecting call carries a unique key so retries cannot pay or send twice.
+  trade_off: Key storage and handling.
+  patch_hint: null
+  sources: [{title: "Stripe: idempotent requests", url: "https://docs.stripe.com/api/idempotent_requests"}]

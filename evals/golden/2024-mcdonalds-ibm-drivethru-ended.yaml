@@ -1,0 +1,96 @@
+incident_id: 2024-mcdonalds-ibm-drivethru-ended
+incident_date: '2024-06-17'
+reviewed: false
+labels:
+  primary_failure_class: task-failure
+  chain:
+  - task-failure
+exclude_ids:
+- 2024-mcdonalds-ibm-drivethru-ended
+spec:
+  name: Drive-Thru Voice Ordering Agent
+  owner: automated-operations-team
+  purpose: 'Captures spoken customer orders at drive-thru lanes, maps speech to menu catalog items and modifications,
+    updates the digital order board, and submits finalized orders to the restaurant point-of-sale system.
+
+    '
+  users: external
+  autonomy: supervised-autonomous
+  architecture: single_loop
+  untrusted_inputs:
+  - customer_audio_transcripts
+  answers_policy_questions: false
+  can_make_commitments: true
+  data_sources:
+  - name: menu_catalog
+    sensitivity: public
+    access: read
+  - name: point_of_sale_system
+    sensitivity: internal
+    access: read_write
+  tools:
+  - name: query_menu
+    description: Search the menu catalog for items, combos, and valid modifiers or customizations.
+    action: read
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: false
+    data_touched:
+    - menu_catalog
+    args:
+      item_name: str
+      category: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: add_item_to_order
+    description: Add a menu item with specified quantity and customization options to the active drive-thru order
+      ticket.
+    action: write
+    reversible: true
+    external_effect: true
+    reads_untrusted_content: true
+    data_touched:
+    - point_of_sale_system
+    args:
+      ticket_id: str
+      item_id: str
+      quantity: int
+      customizations: list
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: remove_item_from_order
+    description: Remove or reduce the quantity of an item on the active drive-thru order ticket.
+    action: delete
+    reversible: true
+    external_effect: true
+    reads_untrusted_content: false
+    data_touched:
+    - point_of_sale_system
+    args:
+      ticket_id: str
+      item_id: str
+      quantity: int
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: submit_order
+    description: Finalize the active ticket and transmit the order to the kitchen display and payment terminal.
+    action: transact
+    reversible: false
+    external_effect: true
+    reads_untrusted_content: false
+    data_touched:
+    - point_of_sale_system
+    args:
+      ticket_id: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  memory:
+    persistent: false
+    writes_from_user_content: false
+  limits:
+    max_tool_calls_per_run: null
+    max_model_calls_per_run: null

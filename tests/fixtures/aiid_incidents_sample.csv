@@ -1,0 +1,4 @@
+_id,incident_id,date,reports,Alleged deployer of AI system,Alleged developer of AI system,Alleged harmed or nearly harmed parties,description,title
+ObjectId(1),622,2023-12-18,"[1,2]","[""chevrolet""]","[""openai""]","[""dealer""]","A dealership chatbot built on ChatGPT was manipulated by users into agreeing to sell a car for one dollar.","Chevrolet Dealer Chatbot Agrees to Sell Tahoe for $1"
+ObjectId(2),1700,2026-03-02,"[3]","[""acme""]","[""acme""]","[""users""]","An autonomous coding agent with shell access   ran a destructive command and removed a user's files.","Coding Agent Removes User Files"
+ObjectId(3),1701,2026-04-10,"[4]","[""city""]","[""vendor""]","[""drivers""]","A city traffic camera misread licence plates and issued incorrect fines.","Traffic Camera Issues Wrong Fines"

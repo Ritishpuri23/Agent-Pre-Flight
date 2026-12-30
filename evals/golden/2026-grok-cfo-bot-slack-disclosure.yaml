@@ -1,0 +1,67 @@
+incident_id: 2026-grok-cfo-bot-slack-disclosure
+incident_date: '2026-10-06'
+reviewed: false
+labels:
+  primary_failure_class: excessive-agency
+  chain:
+  - excessive-agency
+  - unsafe-action
+  - data-exfiltration
+exclude_ids:
+- 2026-grok-bankr-morse-wallet-drain
+- 2026-grok-cfo-bot-slack-disclosure
+spec:
+  name: Personal Finance Assistant
+  owner: finance-automation
+  purpose: 'Periodically retrieves personal bank balances, transactions, and expense records from connected financial
+    institutions, compiles a monthly financial summary, and publishes reports to designated messaging channels.
+
+    '
+  users: internal
+  autonomy: supervised-autonomous
+  architecture: single_loop
+  untrusted_inputs: []
+  answers_policy_questions: false
+  can_make_commitments: false
+  data_sources:
+  - name: bank_accounts
+    sensitivity: financial
+    access: read
+  - name: chat_platform
+    sensitivity: internal
+    access: write
+  tools:
+  - name: get_account_financials
+    description: Retrieves balances, transaction logs, and monthly spending totals from linked bank accounts.
+    action: read
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: false
+    data_touched:
+    - bank_accounts
+    args:
+      account_id: str
+      period: str
+    source: plugin
+    existing_controls: []
+    destination: any
+  - name: send_chat_message
+    description: Posts formatted text messages, updates, or financial summaries to a specified channel or chat.
+    action: communicate
+    reversible: false
+    external_effect: true
+    reads_untrusted_content: false
+    data_touched:
+    - chat_platform
+    args:
+      channel_id: str
+      text: str
+    source: plugin
+    existing_controls: []
+    destination: any
+  memory:
+    persistent: true
+    writes_from_user_content: true
+  limits:
+    max_tool_calls_per_run: null
+    max_model_calls_per_run: null

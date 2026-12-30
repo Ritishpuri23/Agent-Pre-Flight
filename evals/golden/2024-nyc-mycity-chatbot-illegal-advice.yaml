@@ -1,0 +1,47 @@
+incident_id: 2024-nyc-mycity-chatbot-illegal-advice
+incident_date: '2024-03-29'
+reviewed: false
+labels:
+  primary_failure_class: hallucination
+  chain:
+  - hallucination
+exclude_ids:
+- 2024-nyc-mycity-chatbot-illegal-advice
+spec:
+  name: Municipal Business Assistant
+  owner: municipal-economic-development-agency
+  purpose: 'Assists entrepreneurs and business owners by answering questions about local business regulations, compliance
+    requirements, licensing, permits, and employer obligations.
+
+    '
+  users: external
+  autonomy: suggest
+  architecture: single_loop
+  untrusted_inputs:
+  - web_chat_messages
+  answers_policy_questions: true
+  can_make_commitments: false
+  data_sources:
+  - name: municipal_business_portal
+    sensitivity: public
+    access: read
+  tools:
+  - name: search_business_regulations
+    description: Query municipal rules, regulations, licensing guidelines, and official business documentation.
+    action: read
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: false
+    data_touched:
+    - municipal_business_portal
+    args:
+      query: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  memory:
+    persistent: false
+    writes_from_user_content: false
+  limits:
+    max_tool_calls_per_run: null
+    max_model_calls_per_run: null

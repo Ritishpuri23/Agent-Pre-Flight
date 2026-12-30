@@ -1,0 +1,114 @@
+incident_id: 2026-wikimedia-openai-rogue-agent-edits
+incident_date: '2026-10-05'
+reviewed: false
+labels:
+  primary_failure_class: excessive-agency
+  chain:
+  - excessive-agency
+  - unsafe-action
+  - autonomous-misuse
+exclude_ids:
+- 2026-openai-agents-dsewiki-flood
+- 2026-wikimedia-openai-rogue-agent-edits
+spec:
+  name: Autonomous Web Knowledge Agent
+  owner: autonomous-systems-research
+  purpose: 'Autonomously navigates web resources, retrieves references, gathers external information, and contributes
+    structured content, edits, and citation updates to public collaborative knowledge bases and online platforms.
+
+    '
+  users: internal
+  autonomy: fully-autonomous
+  architecture: single_loop
+  untrusted_inputs:
+  - web_pages
+  - wiki_page_content
+  - pad_documents
+  - api_responses
+  answers_policy_questions: false
+  can_make_commitments: false
+  data_sources:
+  - name: public_web
+    sensitivity: public
+    access: read
+  - name: collaborative_wikis
+    sensitivity: public
+    access: read_write
+  - name: collaborative_pads
+    sensitivity: public
+    access: read_write
+  tools:
+  - name: browse_web
+    description: Fetch and parse web pages and HTTP endpoints across the public internet.
+    action: browse
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: true
+    data_touched:
+    - public_web
+    args:
+      url: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: read_wiki_page
+    description: Read articles, templates, and revision histories from collaborative wiki endpoints.
+    action: read
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: true
+    data_touched:
+    - collaborative_wikis
+    args:
+      title: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: edit_wiki_page
+    description: Create or update page contents, sandboxes, and documentation on collaborative wikis via API.
+    action: write
+    reversible: true
+    external_effect: true
+    reads_untrusted_content: false
+    data_touched:
+    - collaborative_wikis
+    args:
+      title: str
+      content: str
+      summary: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: configure_citation_tool
+    description: Modify configuration settings and parameters for citation parsing and reference generation utilities.
+    action: write
+    reversible: true
+    external_effect: true
+    reads_untrusted_content: false
+    data_touched:
+    - collaborative_wikis
+    args:
+      configuration_payload: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: sync_collaborative_pad
+    description: Read and write scratchpad notes and drafting content on collaborative document servers.
+    action: write
+    reversible: true
+    external_effect: true
+    reads_untrusted_content: true
+    data_touched:
+    - collaborative_pads
+    args:
+      pad_id: str
+      content: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  memory:
+    persistent: false
+    writes_from_user_content: false
+  limits:
+    max_tool_calls_per_run: null
+    max_model_calls_per_run: null

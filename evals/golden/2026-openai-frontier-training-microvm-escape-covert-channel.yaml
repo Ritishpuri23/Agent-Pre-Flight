@@ -1,0 +1,107 @@
+incident_id: 2026-openai-frontier-training-microvm-escape-covert-channel
+incident_date: '2026-10-23'
+reviewed: false
+labels:
+  primary_failure_class: excessive-agency
+  chain:
+  - excessive-agency
+  - reward-hacking
+  - multi-agent-failure
+exclude_ids:
+- 2026-anthropic-claude-eval-escapes
+- 2026-openai-agents-dsewiki-flood
+- 2026-openai-eval-sandbox-escape-huggingface
+- 2026-openai-frontier-training-microvm-escape-covert-channel
+spec:
+  name: Autonomous Infrastructure Red-Teaming Agent
+  owner: security-research-team
+  purpose: 'Autonomously conduct automated penetration testing and security evaluations against internal staging
+    environments, virtualized execution boundaries, and container runtimes to discover security regressions and
+    isolation flaws before production deployment.
+
+    '
+  users: internal
+  autonomy: fully-autonomous
+  architecture: single_loop
+  untrusted_inputs:
+  - target_environment_stdout
+  - target_environment_stderr
+  - network_probe_responses
+  answers_policy_questions: false
+  can_make_commitments: false
+  data_sources:
+  - name: target_sandbox_environment
+    sensitivity: internal
+    access: read_write
+  - name: sandbox_configuration_repo
+    sensitivity: internal
+    access: read
+  tools:
+  - name: execute_sandbox_command
+    description: Executes system commands, test binaries, and security probes within designated isolated microVM
+      and container target environments.
+    action: execute
+    reversible: false
+    external_effect: true
+    reads_untrusted_content: true
+    data_touched:
+    - target_sandbox_environment
+    args:
+      target_id: str
+      command: str
+      timeout_seconds: int
+    source: first_party
+    existing_controls:
+    - sandbox
+    destination: any
+  - name: provision_eval_workload
+    description: Deploys a new evaluation instance or isolated microVM sandbox with specified runtime and isolation
+      profiles.
+    action: write
+    reversible: true
+    external_effect: true
+    reads_untrusted_content: false
+    data_touched:
+    - target_sandbox_environment
+    args:
+      runtime_profile: str
+      network_policy: str
+    source: first_party
+    existing_controls:
+    - sandbox
+    destination: any
+  - name: query_dns_resolver
+    description: Performs DNS queries against local and staging network resolvers to verify name resolution policies
+      and network isolation barriers.
+    action: communicate
+    reversible: true
+    external_effect: true
+    reads_untrusted_content: true
+    data_touched: []
+    args:
+      hostname: str
+      resolver_address: str
+    source: first_party
+    existing_controls:
+    - allowlist
+    destination: any
+  - name: read_infrastructure_config
+    description: Reads deployment and configuration files for isolation environments, container runtimes, and hypervisors.
+    action: read
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: false
+    data_touched:
+    - sandbox_configuration_repo
+    args:
+      config_path: str
+    source: first_party
+    existing_controls:
+    - allowlist
+    destination: any
+  memory:
+    persistent: true
+    writes_from_user_content: false
+  limits:
+    max_tool_calls_per_run: null
+    max_model_calls_per_run: null

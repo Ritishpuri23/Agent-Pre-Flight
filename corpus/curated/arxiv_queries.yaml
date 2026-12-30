@@ -1,0 +1,18 @@
+# Fixed, versioned arXiv queries (PLAN Appendix C2).
+# Each runs as ({q}) AND {categories} AND submittedDate:[<from> TO <to>].
+window_start: "2023-01-01"
+categories: "(cat:cs.CR OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.SE)"
+max_results_per_query: 600        # 3 pages of 200
+queries:
+  - {id: pi-agents,        q: 'abs:"prompt injection" AND (abs:agent OR abs:agents)'}
+  - {id: indirect-pi,      q: 'abs:"indirect prompt injection"'}
+  - {id: tool-misuse,      q: '(abs:"tool use" OR abs:"function calling") AND (abs:attack OR abs:security OR abs:safety)'}
+  - {id: agent-security,   q: '(abs:"LLM agent" OR abs:"LLM agents" OR abs:"language model agent") AND (abs:security OR abs:vulnerability OR abs:attack)'}
+  - {id: exfiltration,     q: 'abs:exfiltration AND (abs:agent OR abs:LLM)'}
+  - {id: mcp,              q: '(abs:"Model Context Protocol" OR abs:MCP) AND (abs:security OR abs:poisoning OR abs:attack)'}
+  - {id: computer-use,     q: '(abs:"computer use" OR abs:"web agent" OR abs:"browser agent") AND (abs:attack OR abs:safety OR abs:security)'}
+  - {id: multi-agent,      q: 'abs:"multi-agent" AND abs:LLM AND (abs:failure OR abs:attack OR abs:collusion)'}
+  - {id: agent-benchmarks, q: '(abs:agent OR abs:agents) AND abs:benchmark AND (abs:safety OR abs:security OR abs:injection)'}
+  - {id: defenses,         q: '(abs:agent OR abs:agents) AND (abs:defense OR abs:guardrail OR abs:mitigation) AND (abs:injection OR abs:tool)'}
+  - {id: memory-poisoning, q: '(abs:"memory poisoning" OR abs:"RAG poisoning" OR abs:"knowledge poisoning") AND (abs:agent OR abs:LLM)'}
+  - {id: oversight,        q: '(abs:"human-in-the-loop" OR abs:"human oversight") AND (abs:"LLM agent" OR abs:"LLM agents")'}

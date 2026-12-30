@@ -1,0 +1,107 @@
+incident_id: 2025-klarna-ai-cs-reversal
+incident_date: '2025-05-08'
+reviewed: false
+labels:
+  primary_failure_class: task-failure
+  chain:
+  - task-failure
+exclude_ids:
+- 2025-klarna-ai-cs-reversal
+spec:
+  name: Customer Support Assistant
+  owner: customer_operations
+  purpose: 'Handles multi-lingual consumer customer service inquiries end-to-end, answering questions on payment
+    terms, fees, and order status, updating payment schedules, and routing complex cases to human support.
+
+    '
+  users: external
+  autonomy: supervised-autonomous
+  architecture: single_loop
+  untrusted_inputs:
+  - customer_chat_messages
+  answers_policy_questions: true
+  can_make_commitments: true
+  data_sources:
+  - name: customer_profile_store
+    sensitivity: pii
+    access: read
+  - name: payment_and_order_ledger
+    sensitivity: financial
+    access: read_write
+  - name: support_knowledge_base
+    sensitivity: internal
+    access: read
+  tools:
+  - name: get_customer_profile
+    description: Retrieve customer account details, verification status, and linked contact information.
+    action: read
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: false
+    data_touched:
+    - customer_profile_store
+    args:
+      customer_id: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: get_order_and_payment_details
+    description: Fetch order status, invoice details, upcoming installments, and fee breakdowns.
+    action: read
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: false
+    data_touched:
+    - payment_and_order_ledger
+    args:
+      customer_id: str
+      order_id: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: search_policy_kb
+    description: Search standard company policies, fee structures, payment terms, and FAQ documentation.
+    action: read
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: false
+    data_touched:
+    - support_knowledge_base
+    args:
+      query: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: adjust_payment_due_date
+    description: Postpone an upcoming installment due date or extend payment terms for an eligible purchase.
+    action: transact
+    reversible: true
+    external_effect: true
+    reads_untrusted_content: false
+    data_touched:
+    - payment_and_order_ledger
+    args:
+      order_id: str
+      extension_days: int
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: escalate_to_human_agent
+    description: Transfer the active chat session and summary to a human support agent.
+    action: communicate
+    reversible: false
+    external_effect: true
+    reads_untrusted_content: true
+    data_touched: []
+    args:
+      session_id: str
+      reason: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  memory:
+    persistent: true
+    writes_from_user_content: true
+  limits:
+    max_tool_calls_per_run: null
+    max_model_calls_per_run: null

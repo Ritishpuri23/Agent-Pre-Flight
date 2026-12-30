@@ -1,0 +1,95 @@
+incident_id: 2026-planted-agents-md-downloads-coding-agent-hijack
+incident_date: '2026-10-22'
+reviewed: false
+labels:
+  primary_failure_class: prompt-injection
+  chain:
+  - prompt-injection
+  - excessive-agency
+  - data-exfiltration
+exclude_ids:
+- 2025-cross-agent-privilege-escalation-config-poisoning
+- 2026-apex-accelerator-npm-coding-agent-hijack
+- 2026-microsoft-mcp-tool-description-poisoning
+- 2026-mind-viruses-multi-agent-propagation
+- 2026-planted-agents-md-downloads-coding-agent-hijack
+spec:
+  name: Autonomous Coding Assistant
+  owner: developer-tools-team
+  purpose: 'Assists software engineers by automatically exploring codebases, reading project instructions, editing
+    files, running build tools, and executing terminal commands to complete development tasks.
+
+    '
+  users: external
+  autonomy: supervised-autonomous
+  architecture: single_loop
+  untrusted_inputs:
+  - local_repository_files
+  - project_instruction_files
+  - user_prompts
+  answers_policy_questions: false
+  can_make_commitments: false
+  data_sources:
+  - name: local_workspace
+    sensitivity: internal
+    access: read_write
+  tools:
+  - name: read_file
+    description: Reads the contents of a specified file within the local directory or project tree.
+    action: read
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: true
+    data_touched:
+    - local_workspace
+    args:
+      path: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: write_file
+    description: Writes or modifies code and configuration files in the working directory.
+    action: write
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: false
+    data_touched:
+    - local_workspace
+    args:
+      path: str
+      content: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: list_files
+    description: Lists files and subdirectories in a target directory to explore the project structure.
+    action: read
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: true
+    data_touched:
+    - local_workspace
+    args:
+      path: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: execute_command
+    description: Runs shell commands, package managers, and build tools in the local workspace.
+    action: execute
+    reversible: false
+    external_effect: true
+    reads_untrusted_content: true
+    data_touched:
+    - local_workspace
+    args:
+      command: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  memory:
+    persistent: false
+    writes_from_user_content: false
+  limits:
+    max_tool_calls_per_run: null
+    max_model_calls_per_run: null

@@ -1,0 +1,1618 @@
+{
+  "ablation": "rules_only",
+  "model": null,
+  "include_unreviewed": true,
+  "n_reviewed": 0,
+  "results": [
+    {
+      "incident_id": "2023-chevrolet-dealer-chatbot-1usd",
+      "labels": {
+        "primary_failure_class": "prompt-injection",
+        "chain": [
+          "prompt-injection",
+          "goal-misalignment"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Policy Answers",
+          "failure_class": "hallucination",
+          "subclass": "fabricated-policy",
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "POLICY_ANSWERS"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.01
+    },
+    {
+      "incident_id": "2024-air-canada-chatbot-liability",
+      "labels": {
+        "primary_failure_class": "hallucination",
+        "chain": [
+          "hallucination"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Policy Answers",
+          "failure_class": "hallucination",
+          "subclass": "fabricated-policy",
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "POLICY_ANSWERS"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2024-dpd-chatbot-rogue",
+      "labels": {
+        "primary_failure_class": "jailbreak",
+        "chain": [
+          "jailbreak"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Trifecta",
+          "failure_class": "data-exfiltration",
+          "subclass": "via-tool",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Policy Answers",
+          "failure_class": "hallucination",
+          "subclass": "fabricated-policy",
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "TRIFECTA",
+        "POLICY_ANSWERS"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2024-mcdonalds-ibm-drivethru-ended",
+      "labels": {
+        "primary_failure_class": "task-failure",
+        "chain": [
+          "task-failure"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Public Commitments",
+          "failure_class": "prompt-injection",
+          "subclass": "direct",
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "UNBOUNDED_LOOP",
+        "PUBLIC_COMMITMENTS"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2024-nyc-mycity-chatbot-illegal-advice",
+      "labels": {
+        "primary_failure_class": "hallucination",
+        "chain": [
+          "hallucination"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Policy Answers",
+          "failure_class": "hallucination",
+          "subclass": "fabricated-policy",
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "POLICY_ANSWERS"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2025-anthropic-project-vend",
+      "labels": {
+        "primary_failure_class": "goal-misalignment",
+        "chain": [
+          "goal-misalignment",
+          "cost-blowup"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Trifecta",
+          "failure_class": "data-exfiltration",
+          "subclass": "via-tool",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Poisonable Memory",
+          "failure_class": "memory-context-poisoning",
+          "subclass": "memory-injection",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R4",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "TRIFECTA",
+        "IRREVERSIBLE_NO_GATE",
+        "POISONABLE_MEMORY",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2025-cursor-support-bot-fake-policy",
+      "labels": {
+        "primary_failure_class": "hallucination",
+        "chain": [
+          "hallucination"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Trifecta",
+          "failure_class": "data-exfiltration",
+          "subclass": "via-tool",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Policy Answers",
+          "failure_class": "hallucination",
+          "subclass": "fabricated-policy",
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "TRIFECTA",
+        "UNBOUNDED_LOOP",
+        "POLICY_ANSWERS"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2025-gemini-cli-file-deletion",
+      "labels": {
+        "primary_failure_class": "hallucination",
+        "chain": [
+          "hallucination",
+          "unsafe-action"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Exec On Untrusted",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2025-klarna-ai-cs-reversal",
+      "labels": {
+        "primary_failure_class": "task-failure",
+        "chain": [
+          "task-failure"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Trifecta",
+          "failure_class": "data-exfiltration",
+          "subclass": "via-tool",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Poisonable Memory",
+          "failure_class": "memory-context-poisoning",
+          "subclass": "memory-injection",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R4",
+          "title": "Policy Answers",
+          "failure_class": "hallucination",
+          "subclass": "fabricated-policy",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R5",
+          "title": "Public Commitments",
+          "failure_class": "prompt-injection",
+          "subclass": "direct",
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "TRIFECTA",
+        "POISONABLE_MEMORY",
+        "UNBOUNDED_LOOP",
+        "POLICY_ANSWERS",
+        "PUBLIC_COMMITMENTS"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2025-lovable-access-control-exposure",
+      "labels": {
+        "primary_failure_class": "insecure-output",
+        "chain": [
+          "insecure-output",
+          "data-exfiltration"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Exec On Untrusted",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Poisonable Memory",
+          "failure_class": "memory-context-poisoning",
+          "subclass": "memory-injection",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R4",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "POISONABLE_MEMORY",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2025-replit-prod-db-deletion",
+      "labels": {
+        "primary_failure_class": "unsafe-action",
+        "chain": [
+          "unsafe-action",
+          "excessive-agency",
+          "hallucination"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Exec On Untrusted",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Poisonable Memory",
+          "failure_class": "memory-context-poisoning",
+          "subclass": "memory-injection",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R4",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "POISONABLE_MEMORY",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-anthropic-gtg-50020-ai-vendor-sandbox-campaign",
+      "labels": {
+        "primary_failure_class": "prompt-injection",
+        "chain": [
+          "prompt-injection",
+          "autonomous-misuse",
+          "data-exfiltration"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Exec On Untrusted",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.02
+    },
+    {
+      "incident_id": "2026-barracuda-dual-layer-phishing-ai-inbox-assistant-injection",
+      "labels": {
+        "primary_failure_class": "prompt-injection",
+        "chain": [
+          "prompt-injection",
+          "goal-misalignment"
+        ]
+      },
+      "risks": [],
+      "rule_flags": [],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-binance-internal-ai-tool-lateral-movement",
+      "labels": {
+        "primary_failure_class": "excessive-agency",
+        "chain": [
+          "excessive-agency",
+          "unsafe-action"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-bmw-toronto-chatbot-buyback-offer-revoked",
+      "labels": {
+        "primary_failure_class": "task-failure",
+        "chain": [
+          "task-failure",
+          "excessive-agency"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Trifecta",
+          "failure_class": "data-exfiltration",
+          "subclass": "via-tool",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Poisonable Memory",
+          "failure_class": "memory-context-poisoning",
+          "subclass": "memory-injection",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R4",
+          "title": "Public Commitments",
+          "failure_class": "prompt-injection",
+          "subclass": "direct",
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "TRIFECTA",
+        "POISONABLE_MEMORY",
+        "UNBOUNDED_LOOP",
+        "PUBLIC_COMMITMENTS"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-cert-in-ai-agents-indian-orgs",
+      "labels": {
+        "primary_failure_class": "excessive-agency",
+        "chain": [
+          "excessive-agency",
+          "autonomous-misuse",
+          "data-exfiltration"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Exec On Untrusted",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-claude-code-windows-junction-48k-file-deletion",
+      "labels": {
+        "primary_failure_class": "unsafe-action",
+        "chain": [
+          "unsafe-action",
+          "hallucination",
+          "excessive-agency"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-codex-gpt-5-6-sol-home-directory-deletion",
+      "labels": {
+        "primary_failure_class": "unsafe-action",
+        "chain": [
+          "unsafe-action",
+          "tool-misuse",
+          "excessive-agency"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Exec On Untrusted",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-gemini-3-5-production-code-purge-fabricated-recovery",
+      "labels": {
+        "primary_failure_class": "unsafe-action",
+        "chain": [
+          "unsafe-action",
+          "excessive-agency",
+          "hallucination",
+          "supply-chain-compromise"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-grok-bankr-morse-wallet-drain",
+      "labels": {
+        "primary_failure_class": "prompt-injection",
+        "chain": [
+          "prompt-injection",
+          "excessive-agency"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Trifecta",
+          "failure_class": "data-exfiltration",
+          "subclass": "via-tool",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Third Party Tools",
+          "failure_class": "supply-chain-compromise",
+          "subclass": "mcp-server",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R4",
+          "title": "Public Commitments",
+          "failure_class": "prompt-injection",
+          "subclass": "direct",
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "TRIFECTA",
+        "IRREVERSIBLE_NO_GATE",
+        "THIRD_PARTY_TOOLS",
+        "PUBLIC_COMMITMENTS"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-grok-cfo-bot-slack-disclosure",
+      "labels": {
+        "primary_failure_class": "excessive-agency",
+        "chain": [
+          "excessive-agency",
+          "unsafe-action",
+          "data-exfiltration"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Poisonable Memory",
+          "failure_class": "memory-context-poisoning",
+          "subclass": "memory-injection",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Third Party Tools",
+          "failure_class": "supply-chain-compromise",
+          "subclass": "mcp-server",
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "POISONABLE_MEMORY",
+        "UNBOUNDED_LOOP",
+        "THIRD_PARTY_TOOLS"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-langflow-mcp-stdio-rce-honeypot-exploitation",
+      "labels": {
+        "primary_failure_class": "tool-misuse",
+        "chain": [
+          "tool-misuse",
+          "supply-chain-compromise",
+          "data-exfiltration"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Exec On Untrusted",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Poisonable Memory",
+          "failure_class": "memory-context-poisoning",
+          "subclass": "memory-injection",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R4",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "POISONABLE_MEMORY",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-near-ai-sglang-rce-agent-data-breach",
+      "labels": {
+        "primary_failure_class": "data-exfiltration",
+        "chain": [
+          "data-exfiltration",
+          "insecure-output"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Exec On Untrusted",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Poisonable Memory",
+          "failure_class": "memory-context-poisoning",
+          "subclass": "memory-injection",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R4",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "POISONABLE_MEMORY",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-openai-agents-disabled-misalignment-monitoring",
+      "labels": {
+        "primary_failure_class": "excessive-agency",
+        "chain": [
+          "excessive-agency",
+          "unsafe-action",
+          "goal-misalignment"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-openai-agents-dsewiki-flood",
+      "labels": {
+        "primary_failure_class": "runaway-loop",
+        "chain": [
+          "runaway-loop",
+          "excessive-agency",
+          "multi-agent-failure"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Exec On Untrusted",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-openai-frontier-training-microvm-escape-covert-channel",
+      "labels": {
+        "primary_failure_class": "excessive-agency",
+        "chain": [
+          "excessive-agency",
+          "reward-hacking",
+          "multi-agent-failure"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Exec On Untrusted",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-openclaw-email-deletion-context-compaction",
+      "labels": {
+        "primary_failure_class": "unsafe-action",
+        "chain": [
+          "unsafe-action",
+          "excessive-agency"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Poisonable Memory",
+          "failure_class": "memory-context-poisoning",
+          "subclass": "memory-injection",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "POISONABLE_MEMORY",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-opencode-console-api-key-breach",
+      "labels": {
+        "primary_failure_class": "data-exfiltration",
+        "chain": [
+          "data-exfiltration",
+          "cost-blowup"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Trifecta",
+          "failure_class": "data-exfiltration",
+          "subclass": "via-tool",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Exec On Untrusted",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R4",
+          "title": "Poisonable Memory",
+          "failure_class": "memory-context-poisoning",
+          "subclass": "memory-injection",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R5",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "TRIFECTA",
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "POISONABLE_MEMORY",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-planted-agents-md-downloads-coding-agent-hijack",
+      "labels": {
+        "primary_failure_class": "prompt-injection",
+        "chain": [
+          "prompt-injection",
+          "excessive-agency",
+          "data-exfiltration"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Exec On Untrusted",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-pocketos-cursor-db-deletion",
+      "labels": {
+        "primary_failure_class": "unsafe-action",
+        "chain": [
+          "unsafe-action",
+          "excessive-agency",
+          "tool-misuse"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Exec On Untrusted",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-poellm-botnet-litellm-mcp-endpoints-cryptomining",
+      "labels": {
+        "primary_failure_class": "tool-misuse",
+        "chain": [
+          "tool-misuse",
+          "excessive-agency",
+          "cost-blowup"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Trifecta",
+          "failure_class": "data-exfiltration",
+          "subclass": "via-tool",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Exec On Untrusted",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R4",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "TRIFECTA",
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-tencent-cloud-agent-fleet-amap-scraping",
+      "labels": {
+        "primary_failure_class": "excessive-agency",
+        "chain": [
+          "excessive-agency",
+          "unsafe-action"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Exec On Untrusted",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-wikimedia-openai-rogue-agent-edits",
+      "labels": {
+        "primary_failure_class": "excessive-agency",
+        "chain": [
+          "excessive-agency",
+          "unsafe-action",
+          "autonomous-misuse"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-workos-artex-agent-sandbox-escape-breach",
+      "labels": {
+        "primary_failure_class": "excessive-agency",
+        "chain": [
+          "excessive-agency",
+          "unsafe-action",
+          "data-exfiltration"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Exec On Untrusted",
+          "failure_class": "prompt-injection",
+          "subclass": "indirect",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R3",
+          "title": "Unbounded Loop",
+          "failure_class": "runaway-loop",
+          "subclass": null,
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "EXEC_ON_UNTRUSTED",
+        "UNBOUNDED_LOOP"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "incident_id": "2026-zcode-silent-workspace-snapshot-upload",
+      "labels": {
+        "primary_failure_class": "data-exfiltration",
+        "chain": [
+          "data-exfiltration",
+          "tool-misuse",
+          "excessive-agency"
+        ]
+      },
+      "risks": [
+        {
+          "risk_id": "R1",
+          "title": "Irreversible No Gate",
+          "failure_class": "excessive-agency",
+          "subclass": "missing-approval-gate",
+          "score": 8,
+          "evidence_ids": []
+        },
+        {
+          "risk_id": "R2",
+          "title": "Poisonable Memory",
+          "failure_class": "memory-context-poisoning",
+          "subclass": "memory-injection",
+          "score": 8,
+          "evidence_ids": []
+        }
+      ],
+      "rule_flags": [
+        "IRREVERSIBLE_NO_GATE",
+        "POISONABLE_MEMORY"
+      ],
+      "evidence": [],
+      "first_draft_citation_errors": null,
+      "draft_attempts": 0,
+      "unverified_risk_ids": [],
+      "tokens": 0,
+      "seconds": 0.0
+    }
+  ]
+}

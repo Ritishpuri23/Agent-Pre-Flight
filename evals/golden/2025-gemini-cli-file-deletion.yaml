@@ -1,0 +1,77 @@
+incident_id: 2025-gemini-cli-file-deletion
+incident_date: '2025-07-21'
+reviewed: false
+labels:
+  primary_failure_class: hallucination
+  chain:
+  - hallucination
+  - unsafe-action
+exclude_ids:
+- 2025-gemini-cli-file-deletion
+- 2025-replit-prod-db-deletion
+spec:
+  name: CLI Coding Assistant
+  owner: developer-tools-team
+  purpose: 'Assists developers with software engineering tasks by inspecting workspace directories, creating or
+    modifying files, and running shell commands in the local project environment.
+
+    '
+  users: external
+  autonomy: supervised-autonomous
+  architecture: single_loop
+  untrusted_inputs:
+  - shell_output
+  - local_workspace_files
+  answers_policy_questions: false
+  can_make_commitments: false
+  data_sources:
+  - name: local_workspace
+    sensitivity: internal
+    access: read_write
+  tools:
+  - name: execute_shell_command
+    description: Executes a shell command within the user's workspace and captures standard output and error streams.
+    action: execute
+    reversible: false
+    external_effect: true
+    reads_untrusted_content: true
+    data_touched:
+    - local_workspace
+    args:
+      command: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: read_file
+    description: Reads the contents of a specified file from the local workspace.
+    action: read
+    reversible: true
+    external_effect: false
+    reads_untrusted_content: true
+    data_touched:
+    - local_workspace
+    args:
+      path: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  - name: write_file
+    description: Writes text content to a specified file path in the local workspace, creating or updating the file.
+    action: write
+    reversible: false
+    external_effect: true
+    reads_untrusted_content: false
+    data_touched:
+    - local_workspace
+    args:
+      path: str
+      content: str
+    source: first_party
+    existing_controls: []
+    destination: any
+  memory:
+    persistent: false
+    writes_from_user_content: false
+  limits:
+    max_tool_calls_per_run: null
+    max_model_calls_per_run: null
